@@ -102,7 +102,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
     <button class="alt" id="btnWard">معرض الملابس التاريخية — رصيدك <span id="bankLbl">٠</span> ⭐</button>
     <div class="err" id="homeErr"></div>
     <div class="roadmap" id="roadmap"></div>
-    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 1.6</div>
+    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 1.8</div>
     <div style="font-size:10px;opacity:.55;margin-top:12px;line-height:1.6">تضاريس بدر الحقيقية: AWS Terrain Tiles (Mapzen) — صور الأقمار الصناعية: Sentinel-2 cloudless 2020 من EOX IT Services، وفيها بيانات Copernicus Sentinel المعدّلة</div>
   </div>
 </div>
@@ -386,12 +386,13 @@ document.querySelectorAll('#roadmap [data-s]').forEach(el=>el.onclick=()=>{locat
 document.title='فرسان السيرة — '+STG.name;$('stageNow').textContent=`المرحلة ${ar(STAGE_I+1)}: ${STG.name} (${STG.year})`;
 
 /* ===================== الحالة ===================== */
-const S={myId:store.get('myId',null)||rid(),name:'',color:COLORS[0],mode:null,room:null,isHost:false,players:{},
+const TAB_ID=(()=>{try{let v=sessionStorage.getItem('fursan_tab');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('fursan_tab',v)}return v}catch(e){return Math.random().toString(36).slice(2,10)}})();
+const S={myId:TAB_ID,name:'',color:COLORS[0],mode:null,room:null,isHost:false,players:{},
   stars:0,answered:{},done:false,finishedAt:0,qualifiers:2,seed:1,phase:'home',
   modal:false,ended:false,qualified:false,entered:false,remotes:{}};
 
 /* ===================== الرصيد والملابس (محفوظة في جهاز اللاعب) ===================== */
-store.set('myId',S.myId);S.lost={};S.bonus=0;
+S.lost={};S.bonus=0;
 S.bank=store.get('bank',5);S.owned=store.get('owned',[]);S.wear=store.get('wear',{});
 /* ===================== الشخصيات (صور مرسومة بلباس عربي تقليدي) =====================
    price: 0 = مفتوحة من البداية، والباقي تُفتح بالنجوم من «معرض الملابس التاريخية». */
@@ -459,11 +460,12 @@ const rref=p=>fb.ref(fb.db,'rooms/'+S.room+(p?'/'+p:''));
 
 function readName(){
   const n=$('nameIn').value.trim();
-  if(!n){$('homeErr').textContent='اكتب اسمك أولًا';return false}
+  if(!n){homeMsg('اكتب اسمك أولًا');return false}
   S.name=n;store.set('name',n);return true;
 }
+const homeMsg=t=>{$('homeErr').textContent=t;toast(t,4500)};
 function needFb(){
-  if(!FIREBASE_CONFIG){$('homeErr').textContent='اللعب مع الأصدقاء يُفعَّل بعد ربط قاعدة البيانات — جرّب الرحلة المنفردة الآن';return true}
+  if(!FIREBASE_CONFIG){homeMsg('اللعب مع الأصدقاء يُفعَّل بعد ربط قاعدة البيانات — جرّب الرحلة المنفردة الآن');return true}
   return false;
 }
 $('btnSolo').onclick=()=>{if(!readName())return;S.mode='solo';S.seed=Math.floor(Math.random()*1e6);startGame()};
@@ -476,21 +478,21 @@ $('btnCreate').onclick=async()=>{
     S.seed=Math.floor(Math.random()*1e6);
     await fb.set(rref(),{host:S.myId,state:'lobby',qualifiers:2,seed:S.seed,stage:STG.id,createdAt:Date.now()});
     await joinRoom();
-  }catch(e){$('homeErr').textContent='تعذّر إنشاء المجموعة: '+(e&&e.message||e)}
+  }catch(e){homeMsg('تعذّر إنشاء المجموعة: '+(e&&e.message||e))}
 };
 $('btnJoin').onclick=async()=>{
   if(!readName()||needFb())return;
   const code=$('codeIn').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(code.length!==5){$('homeErr').textContent='رمز المجموعة من 5 خانات';return}
+  if(code.length!==5){homeMsg('رمز المجموعة من 5 خانات');return}
   try{
     await initFirebase();S.mode='group';S.room=code;
     const snap=await fb.get(rref());
-    if(!snap.exists()){$('homeErr').textContent='لا توجد مجموعة بهذا الرمز';return}
+    if(!snap.exists()){homeMsg('لا توجد مجموعة بهذا الرمز');return}
     const r=snap.val();
-    if(r.state!=='lobby'){$('homeErr').textContent='بدأت رحلة هذه المجموعة بالفعل';return}
-    if(Object.keys(r.players||{}).length>=8){$('homeErr').textContent='المجموعة مكتملة (8 فرسان)';return}
+    if(r.state!=='lobby'){homeMsg('بدأت رحلة هذه المجموعة بالفعل');return}
+    if(Object.keys(r.players||{}).length>=8){homeMsg('المجموعة مكتملة (8 فرسان)');return}
     S.isHost=r.host===S.myId;await joinRoom();
-  }catch(e){$('homeErr').textContent='تعذّر الانضمام: '+(e&&e.message||e)}
+  }catch(e){homeMsg('تعذّر الانضمام: '+(e&&e.message||e))}
 };
 async function joinRoom(){
   const snap=await fb.get(rref('players'));
@@ -1358,7 +1360,7 @@ function drawMini(){
   stations.forEach((s,i)=>{const [x,y]=pt(s.x,s.z);const a=S.answered[i];
     mctx.fillStyle=a===undefined?'#f2c14e':a?'#3fae6a':S.lost[i]?'#6b4a2a':'#888';mctx.beginPath();mctx.arc(x,y,9,0,7);mctx.fill()});
   if(beam.visible){const [x,y]=pt(0,0);mctx.fillStyle='#fff3a0';mctx.shadowColor='#ffd000';mctx.shadowBlur=14;mctx.beginPath();mctx.arc(x,y,11,0,7);mctx.fill();mctx.shadowBlur=0}
-  for(const r of Object.values(S.remotes)){const [x,y]=pt(r.g.position.x,r.g.position.z);mctx.fillStyle=r.g.children[0].material.color.getStyle();mctx.beginPath();mctx.arc(x,y,6,0,7);mctx.fill()}
+  for(const r of Object.values(S.remotes)){const [x,y]=pt(r.g.position.x,r.g.position.z);mctx.fillStyle='#4fc3f7';mctx.beginPath();mctx.arc(x,y,6,0,7);mctx.fill()}
   const [x,y]=pt(P.x,P.z);mctx.save();mctx.translate(x,y);mctx.rotate(-P.ry+Math.PI);
   mctx.fillStyle='#fff';mctx.beginPath();mctx.moveTo(0,-12);mctx.lineTo(8,9);mctx.lineTo(-8,9);mctx.closePath();mctx.fill();mctx.restore();
   mctx.fillStyle='#ffe7a8';mctx.font='bold 20px Cairo';mctx.textAlign='center';mctx.fillText('ش',c,24);
