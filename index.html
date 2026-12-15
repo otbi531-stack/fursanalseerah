@@ -179,7 +179,15 @@ import * as THREE from 'three';
 /* ===================== إعدادات Firebase =====================
    اللعب الجماعي يحتاج قاعدة بيانات Firebase Realtime Database.
    ضع إعدادات مشروعك هنا (ومعها databaseURL)، واتركها null للتجربة المنفردة. */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCw7xHIRBmQi-3pNclhjPER_Yxp3Qi5xKo",
+  authDomain: "fursanalseerah.firebaseapp.com",
+  databaseURL: "https://fursanalseerah-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "fursanalseerah",
+  storageBucket: "fursanalseerah.firebasestorage.app",
+  messagingSenderId: "63578649370",
+  appId: "1:63578649370:web:d899049cba90278e8db2a3"
+};
 
 /* ===================== المراحل =====================
    لكل غزوة: موقعها الحقيقي، وألوان أرضها، ومحطاتها الست، وأسئلتها (الخيار الأول هو الصحيح ويُخلط عند العرض).
