@@ -105,7 +105,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
     <button class="alt" id="btnWard">معرض الملابس التاريخية — رصيدك <span id="bankLbl">٠</span> ⭐</button>
     <div class="err" id="homeErr"></div>
     <div class="roadmap" id="roadmap"></div>
-    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 1.9</div>
+    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 2.0</div>
     <div style="font-size:10px;opacity:.55;margin-top:12px;line-height:1.6">تضاريس بدر الحقيقية: AWS Terrain Tiles (Mapzen) — صور الأقمار الصناعية: Sentinel-2 cloudless 2020 من EOX IT Services، وفيها بيانات Copernicus Sentinel المعدّلة</div>
   </div>
 </div>
@@ -147,7 +147,6 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
 <div id="joy"><div id="knob"></div></div>
 <button id="jumpBtn" aria-label="قفز">⤒</button>
 <div id="toast"></div>
-<div id="stormWarn">🌪️ أنت داخل العاصفة! ارجع نحو وسط الساحة</div>
 
 <!-- بطاقة السؤال -->
 <div class="modal" id="qModal">
@@ -203,7 +202,7 @@ const FIREBASE_CONFIG = {
    sat: هل نستخدم صور الأقمار الصناعية (نتركها للمواقع غير العمرانية حتى لا تظهر المدن الحديثة). */
 const STAGES=[
 {id:'badr',name:'غزوة بدر',year:'2هـ',lat:23.7333,lon:38.7667,sat:true,sand:[.86,.71,.47],rock:0x8d6b4b,rockRGB:[.55,.42,.3],
- intro:'زُر المعالم ذات الدائرة المضيئة: الآبار والعريش والمعسكرات… قبل أن تصلها العاصفة!',
+ intro:'زُر المعالم ذات الدائرة المضيئة: الآبار والعريش والمعسكرات… قبل غروب الشمس!',
  places:[
   {kind:'wellsPlace',name:'آبار بدر',x:-14,z:6,q:[4,11]},
   {kind:'arish',name:'موضع العريش',x:12,z:-50,q:[8,6]},
@@ -226,7 +225,7 @@ const STAGES=[
  {q:'أين تقع بدر؟',o:['بين مكة والمدينة قرب ساحل البحر الأحمر','شمال بلاد الشام','في اليمن','قرب الطائف'],i:'تقع بدر جنوب غرب المدينة المنورة بنحو 150 كيلومترًا، وكانت موردًا للماء على طريق القوافل.'}]},
 
 {id:'uhud',name:'غزوة أحد',year:'3هـ',lat:24.5045,lon:39.6121,sat:false,sand:[.74,.62,.45],rock:0x4a3d34,rockRGB:[.28,.23,.2],
- intro:'جبل أحد شامخ أمامك! زُر جبل الرماة واللواء والمعسكرات قبل أن تغطيها العاصفة.',
+ intro:'جبل أحد شامخ أمامك! زُر جبل الرماة واللواء والمعسكرات قبل غروب الشمس.',
  places:[
   {kind:'archers',name:'جبل الرماة',x:-30,z:-30,q:[3,4]},
   {kind:'rockface',name:'سفح جبل أحد',x:36,z:-80,q:[8,11]},
@@ -249,7 +248,7 @@ const STAGES=[
  {q:'في أي جهة من المدينة المنورة يقع جبل أحد؟',o:['في شمالها','في جنوبها','في غربها عند البحر','داخل مكة'],i:'يقع جبل أحد شمال المدينة المنورة، وهو من أشهر جبالها.'}]},
 
 {id:'khandaq',name:'غزوة الخندق',year:'5هـ',lat:24.4805,lon:39.5932,sat:false,sand:[.78,.66,.48],rock:0x4a3d34,rockRGB:[.3,.25,.21],
- intro:'الأحزاب على الأبواب! زُر الخندق وجبل سلع ومعسكر الأحزاب قبل أن تبتلعها العاصفة.',
+ intro:'الأحزاب على الأبواب! زُر الخندق وجبل سلع ومعسكر الأحزاب قبل غروب الشمس.',
  places:[
   {kind:'trench',name:'الخندق',x:0,z:-40,q:[1,4]},
   {kind:'boulder',name:'الصخرة العنيدة',x:-50,z:-50,q:[8,5]},
@@ -272,7 +271,7 @@ const STAGES=[
  {q:'ماذا قال النبي ﷺ بعد رحيل الأحزاب؟',o:['الآن نغزوهم ولا يغزوننا','سنترك المدينة','لن نخرج أبدًا','سنبني سورًا'],i:'قال ﷺ: «الآن نغزوهم ولا يغزوننا» (رواه البخاري)، فكانت الخندق آخر غزوة هاجمت فيها قريش المدينة.'}]},
 
 {id:'khaybar',name:'غزوة خيبر',year:'7هـ',lat:25.6962,lon:39.2911,sat:true,sand:[.7,.6,.46],rock:0x3a322c,rockRGB:[.24,.2,.18],
- intro:'حصون خيبر وبساتينها أمامك! تنقّل بين الحصون قبل أن تهبّ العاصفة.',
+ intro:'حصون خيبر وبساتينها أمامك! تنقّل بين الحصون قبل غروب الشمس.',
  places:[
   {kind:'fort',name:'حصن ناعم',x:-40,z:-44,q:[3,7]},
   {kind:'fort',name:'حصن القَموص',x:52,z:-40,q:[2,9],big:true},
@@ -295,7 +294,7 @@ const STAGES=[
  {q:'كم كان عدد جيش المسلمين في خيبر تقريبًا؟',o:['نحو ألف وأربعمئة','نحو ثلاثمئة','نحو عشرة آلاف','نحو مئة'],i:'خرج إلى خيبر أهل الحديبية، وكانوا نحو ألف وأربعمئة رجل.'}]},
 
 {id:'fath',name:'فتح مكة',year:'8هـ',lat:21.4225,lon:39.8262,sat:false,sand:[.78,.68,.52],rock:0x6b5444,rockRGB:[.42,.33,.27],
- intro:'دخل المسلمون مكة فاتحين! زُر الكعبة وزمزم ودار أبي سفيان والصفا قبل أن تحيط بها العاصفة.',
+ intro:'دخل المسلمون مكة فاتحين! زُر الكعبة وزمزم ودار أبي سفيان والصفا قبل غروب الشمس.',
  places:[
   {kind:'kaaba',name:'الكعبة المشرّفة',x:0,z:34,q:[5,6]},
   {kind:'zamzam',name:'بئر زمزم',x:-30,z:20,q:[11,8]},
@@ -318,7 +317,7 @@ const STAGES=[
  {q:'ما البئر المباركة التي بجوار الكعبة؟',o:['بئر زمزم','بئر بدر','بئر رومة','عين تبوك'],i:'زمزم بئر مباركة نبعت لإسماعيل عليه السلام، قال ﷺ: «ماء زمزم لما شُرب له».'}]},
 
 {id:'hunayn',name:'غزوة حنين',year:'8هـ',lat:21.49,lon:40.03,sat:true,sand:[.8,.67,.48],rock:0x6e5848,rockRGB:[.45,.35,.28],
- intro:'احذر! وادي حنين ضيّق وشعابه كثيرة. تنقّل بين المحطات بسرعة قبل أن تهبّ العاصفة.',
+ intro:'احذر! وادي حنين ضيّق وشعابه كثيرة. تنقّل بين المحطات بسرعة قبل غروب الشمس.',
  places:[
   {kind:'ambush',name:'مضيق الوادي',x:-6,z:-46,q:[7,3]},
   {kind:'pen',name:'معسكر هوازن',x:58,z:-48,q:[1,9]},
@@ -341,7 +340,7 @@ const STAGES=[
  {q:'ماذا أنزل الله على رسوله والمؤمنين يوم حنين؟',o:['السكينة وجنودًا لم يروها','المطر فقط','الطعام','الخوف'],i:'﴿ثُمَّ أَنزَلَ اللَّهُ سَكِينَتَهُ عَلَىٰ رَسُولِهِ وَعَلَى الْمُؤْمِنِينَ وَأَنزَلَ جُنُودًا لَّمْ تَرَوْهَا﴾ [التوبة: 26].'}]},
 
 {id:'tabuk',name:'غزوة تبوك',year:'9هـ',lat:28.398,lon:36.573,sat:false,sand:[.84,.7,.5],rock:0x8a5a3c,rockRGB:[.55,.36,.24],
- intro:'آخر غزوة! الطريق طويل والحرّ شديد. زُر عين تبوك وديار ثمود قبل أن تشتد العاصفة.',
+ intro:'آخر غزوة! الطريق طويل والحرّ شديد. زُر عين تبوك وديار ثمود قبل غروب الشمس.',
  places:[
   {kind:'spring',name:'عين تبوك',x:-10,z:-46,q:[9,0]},
   {kind:'camp',name:'معسكر جيش العُسرة',x:-62,z:-44,q:[5,2],fab:'m',n:6,s:1},
@@ -550,11 +549,11 @@ function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=i
 addEventListener('resize',resize);resize();
 
 // السماء
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(600,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,depthWrite:false,
+const sky=new THREE.Mesh(new THREE.SphereGeometry(600,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,depthWrite:false,
   uniforms:{top:{value:new THREE.Color(0x5f9fd8)},bot:{value:new THREE.Color(0xf4ddb2)}},
   vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform vec3 top;uniform vec3 bot;varying vec3 p;void main(){float h=clamp(p.y*1.6+.1,0.,1.);gl_FragColor=vec4(mix(bot,top,h),1.);}'})));
-scene.add(new THREE.HemisphereLight(0xd6eaff,0xc19a60,0.95));
+  fragmentShader:'uniform vec3 top;uniform vec3 bot;varying vec3 p;void main(){float h=clamp(p.y*1.6+.1,0.,1.);gl_FragColor=vec4(mix(bot,top,h),1.);}'}));scene.add(sky);
+const hemi=new THREE.HemisphereLight(0xd6eaff,0xc19a60,0.95);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d0,2.3);
 sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:260});
@@ -1133,20 +1132,21 @@ addEventListener('keyup',e=>keys[e.code]=false);
 
 /* ===================== بدء الجولة ===================== */
 
-/* ===================== العاصفة الرملية وهبّات الريح والنجوم المخفية ===================== */
-const ROUND=240,GRACE=25,R0=118,RMIN=14; // مدة الجولة بالثواني، ومهلة قبل زحف العاصفة
-const dustTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');
-  for(let i=0;i<900;i++){const a=Math.random()*.25;x.fillStyle=`rgba(${190+Math.random()*40|0},${135+Math.random()*30|0},${80+Math.random()*20|0},${a})`;
-    x.fillRect(Math.random()*256,Math.random()*128,10+Math.random()*60,2+Math.random()*6)}
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(10,1);t.colorSpace=THREE.SRGBColorSpace;return t})();
-const stormWall=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,64,1,true),new THREE.MeshBasicMaterial({map:dustTex,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false,color:0xd9a86a}));
-stormWall.visible=false;scene.add(stormWall);
-const STORM={t0:0,R:R0,el:0,warned:false,gustUntil:0,nextGust:0,dir:new THREE.Vector2()};
-function stormR(el){if(el<GRACE)return R0;return R0-(R0-RMIN)*Math.min(1,(el-GRACE)/(ROUND-GRACE))}
-// غبار يتطاير مع هبّات الريح
-const dustPts=(()=>{const g=new THREE.BufferGeometry(),a=[];for(let i=0;i<500;i++)a.push((Math.random()-.5)*40,Math.random()*6,(Math.random()-.5)*40);
+/* ===================== غروب الشمس والنجوم المخفية ===================== */
+const ROUND=240; // مدة الجولة بالثواني: من العصر حتى غروب الشمس
+const STORM={t0:0,el:0,w1:false,w2:false,w3:false,sunDir:new THREE.Vector3(60,90,40)};
+// ألوان اليوم: عصر ← غروب ← ليل
+const SKY=[
+  {f:0,  top:0x5f9fd8,bot:0xf4ddb2,fog:0xe6cfa2,sun:0xfff0d0,si:2.3,hs:0xd6eaff,hg:0xc19a60,hi:.95,el:50},
+  {f:.55,top:0x5a8cc8,bot:0xf6cf98,fog:0xe8c896,sun:0xffd9a0,si:2.1,hs:0xd8e2f0,hg:0xc69a60,hi:.85,el:28},
+  {f:.8, top:0x34508e,bot:0xf2873a,fog:0xd8935a,sun:0xff8a3a,si:1.6,hs:0xb0a0c8,hg:0xb0784a,hi:.6,el:8},
+  {f:1,  top:0x0d1838,bot:0x4a3050,fog:0x2c2840,sun:0x7080b0,si:.35,hs:0x506090,hg:0x403040,hi:.3,el:-4}];
+const _c1=new THREE.Color(),_c2=new THREE.Color();
+function lerpHex(a,b,k,out){return out.set(a).lerp(_c2.set(b),k)}
+// نجوم السماء تظهر مع الليل
+const nightStars=(()=>{const g=new THREE.BufferGeometry(),a=[];for(let i=0;i<700;i++){const th=Math.random()*Math.PI*2,ph=Math.random()*1.3;a.push(Math.cos(th)*Math.cos(ph)*560,Math.sin(ph)*560+20,Math.sin(th)*Math.cos(ph)*560)}
   g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));
-  const p=new THREE.Points(g,new THREE.PointsMaterial({color:0xd6b07a,size:.18,transparent:true,opacity:0,depthWrite:false}));scene.add(p);return p})();
+  const p=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));scene.add(p);return p})();
 // نجوم مخفية
 const bonusStars=[];
 function buildBonus(){
@@ -1156,38 +1156,30 @@ function buildBonus(){
     const sp=makeLabel('⭐','#fff','rgba(0,0,0,0)',128);sp.scale.set(1.2,1.2,1);sp.position.set(x,heightAt(x,z)+1.3,z);scene.add(sp);
     bonusStars.push({x,z,sp,got:false,ph:rnd()*6});n++}
 }
-const baseFog={c:new THREE.Color(0xe6cfa2),near:70,far:280},stormFog=new THREE.Color(0xb98a52);
 function updateStorm(dt,t){
-  const el=(Date.now()-STORM.t0)/1000;STORM.el=el;const R=stormR(el);STORM.R=R;
-  stormWall.visible=el>=GRACE-8;stormWall.scale.set(R,60,R);stormWall.position.y=heightAt(0,0)+10;dustTex.offset.x-=dt*.05;
-  if(el>GRACE-8&&!STORM.warned){STORM.warned=true;toast('🌪️ العاصفة الرملية بدأت تزحف من الأطراف! أسرع إلى المحطات',4000)}
-  // المحطات التي غطتها العاصفة تضيع
-  stations.forEach((s2,i)=>{if(S.answered[i]===undefined&&Math.hypot(s2.x,s2.z)>R+1){S.answered[i]=false;S.lost[i]=true;
-    s2.ring.material.color.set(0x666666);s2.ring.material.emissive.set(0x111111);s2.star.visible=false;s2.light.intensity=0;
-    toast(`ضاعت محطة «${s2.name}» في العاصفة!`,3000);afterAnswer();if(S.done&&!S.modal&&S.mode==='solo')endRound()}});
-  // داخل العاصفة: رؤية ضعيفة وحركة بطيئة
-  const out=Math.hypot(P.x,P.z)>R,k=out?1:0;
-  STORM.fogK=(STORM.fogK||0)+(k-(STORM.fogK||0))*Math.min(1,dt*3);
-  scene.fog.color.copy(baseFog.c).lerp(stormFog,STORM.fogK);scene.fog.near=baseFog.near*(1-STORM.fogK)+4*STORM.fogK;scene.fog.far=baseFog.far*(1-STORM.fogK)+34*STORM.fogK;
-  $('stormWarn').style.display=out?'block':'none';
-  // هبّات الريح
-  const now=t/1000;
-  if(!STORM.nextGust)STORM.nextGust=now+14;
-  if(now>STORM.nextGust&&el>8){const a=Math.random()*Math.PI*2;STORM.dir.set(Math.cos(a),Math.sin(a));STORM.gustUntil=now+3.2;STORM.nextGust=now+12+Math.random()*10;toast('💨 هبّة ريح! تماسك',1800)}
-  const gust=now<STORM.gustUntil;
-  dustPts.material.opacity+=((gust||out?.8:0)-dustPts.material.opacity)*Math.min(1,dt*3);
-  dustPts.position.set(P.x,P.y,P.z);const pp=dustPts.geometry.attributes.position,dx=(gust?STORM.dir.x:.3)*dt*18,dz=(gust?STORM.dir.y:.3)*dt*18;
-  for(let i=0;i<pp.count;i++){let x=pp.getX(i)+dx,z=pp.getZ(i)+dz;if(x>20)x-=40;if(x<-20)x+=40;if(z>20)z-=40;if(z<-20)z+=40;pp.setXYZ(i,x,pp.getY(i),z)}pp.needsUpdate=true;
-  if(SND.master&&SND.on)SND.master.gain.value+=(((gust||out)?1.1:(SND.windBase||.55))-SND.master.gain.value)*Math.min(1,dt*2);
+  const el=(Date.now()-STORM.t0)/1000;STORM.el=el;const f=Math.min(1,Math.max(0,el/ROUND));
+  let i=0;while(i<SKY.length-2&&f>SKY[i+1].f)i++;const A=SKY[i],B=SKY[i+1],k=Math.min(1,(f-A.f)/(B.f-A.f));
+  sky.material.uniforms.top.value.copy(lerpHex(A.top,B.top,k,_c1));sky.material.uniforms.bot.value.copy(lerpHex(A.bot,B.bot,k,_c1));
+  scene.fog.color.copy(lerpHex(A.fog,B.fog,k,_c1));
+  sun.color.copy(lerpHex(A.sun,B.sun,k,_c1));sun.intensity=A.si+(B.si-A.si)*k;
+  hemi.color.copy(lerpHex(A.hs,B.hs,k,_c1));hemi.groundColor.copy(lerpHex(A.hg,B.hg,k,_c1));hemi.intensity=A.hi+(B.hi-A.hi)*k;
+  const e=(A.el+(B.el-A.el)*k)*Math.PI/180;STORM.sunDir.set(Math.cos(e)*70,Math.max(4,Math.sin(e)*110),Math.cos(e)*45);
+  nightStars.material.opacity=Math.max(0,(f-.82)/.18);
+  // المحطات تتوهج أكثر كلما أظلم
+  stations.forEach((s2,j)=>{if(S.answered[j]===undefined)s2.light.intensity=6+10*Math.max(0,(f-.6)/.4)});
+  const left=ROUND-el;
+  if(f>=.5&&!STORM.w1){STORM.w1=true;toast('🌅 الشمس بدأت تميل للغروب… أكمل محطاتك',3500)}
+  if(left<=60&&!STORM.w2){STORM.w2=true;toast('🌇 باقي دقيقة على غروب الشمس!',3500)}
+  if(left<=20&&!STORM.w3){STORM.w3=true;toast('🌙 الليل قرب! أسرع',3000)}
   // النجوم المخفية
   bonusStars.forEach(b=>{if(b.got)return;b.sp.position.y=heightAt(b.x,b.z)+1.3+Math.sin(t/350+b.ph)*.25;
     if(Math.hypot(P.x-b.x,P.z-b.z)<1.8){b.got=true;scene.remove(b.sp);S.stars++;S.bonus++;toast(`✨ وجدت نجمة مخفية! +١ ⭐ (${ar(S.bonus)}/٦)`,2200);
       if(S.mode==='group')fb.update(rref('players/'+S.myId),{stars:S.stars});renderRank()}});
   // انتهاء الوقت
   if(el>=ROUND&&!S.ended){if(S.mode==='group'&&S.isHost)fb.update(rref(),{state:'end'});endRound()}
-  return {gust,out};
+  return {gust:false,out:false};
 }
-function timerText(){const left=Math.max(0,ROUND-STORM.el|0);return `⏳ ${ar(Math.floor(left/60))}:${ar(String(left%60).padStart(2,'0'))}`}
+function timerText(){const left=Math.max(0,ROUND-STORM.el|0);return `${left>ROUND*.45?'☀️':left>20?'🌅':'🌙'} ${ar(Math.floor(left/60))}:${ar(String(left%60).padStart(2,'0'))}`}
 
 
 /* ===================== الخلفية الصوتية =====================
@@ -1200,10 +1192,9 @@ try{SND.on=store.get('sound',true)}catch(e){}
 function startSound(){
   if(SND.started)return;SND.started=true;$('sndBtn').style.display='block';
   try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)();SND.ctx.resume()}catch(e){} // يُنشأ داخل لمسة المستخدم ليعمل على الآيباد
-  // النشيد خافت، ومعه صوت رياح هادئ تحته يعلو مع هبّات الريح والعاصفة
+  // النشيد خافت
   const el=new Audio(NASHEED);el.loop=true;el.volume=.16;SND.el=el;
   el.play().then(()=>{if(!SND.on)el.pause()}).catch(()=>{});
-  SND.windBase=.3;startWind();
   refreshSndBtn();
 }
 function startWind(){
@@ -1298,7 +1289,7 @@ function afterAnswer(){
 function endRound(){
   if(S.ended)return;
   if(S.modal){S.pendingEnd=true;return}
-  S.ended=true;$('endNow').style.display='none';stormWall.visible=false;STORM.gustUntil=0;
+  S.ended=true;$('endNow').style.display='none';
   S.bank+=S.stars;store.set('bank',S.bank);refreshBank();
   let list;
   if(S.mode==='solo')list=[{id:S.myId,name:S.name,stars:S.stars,finishedAt:S.finishedAt,avatar:S.avatar}];
@@ -1363,7 +1354,6 @@ function drawMini(){
   const W=240,c=W/2,k=(W/2-14)/115;mctx.clearRect(0,0,W,W);
   mctx.fillStyle='rgba(233,206,150,.25)';mctx.beginPath();mctx.arc(c,c,c-6,0,7);mctx.fill();
   const pt=(x,z)=>[c+x*k,c+z*k];
-  if(STORM.el>GRACE-8){mctx.strokeStyle='rgba(210,120,40,.95)';mctx.lineWidth=4;mctx.beginPath();mctx.arc(c,c,Math.min(c-6,STORM.R*k),0,7);mctx.stroke()}
   stations.forEach((s,i)=>{const [x,y]=pt(s.x,s.z);const a=S.answered[i];
     mctx.fillStyle=a===undefined?'#f2c14e':a?'#3fae6a':S.lost[i]?'#6b4a2a':'#888';mctx.beginPath();mctx.arc(x,y,9,0,7);mctx.fill()});
   if(beam.visible){const [x,y]=pt(0,0);mctx.fillStyle='#fff3a0';mctx.shadowColor='#ffd000';mctx.shadowBlur=14;mctx.beginPath();mctx.arc(x,y,11,0,7);mctx.fill();mctx.shadowBlur=0}
@@ -1399,9 +1389,6 @@ function loop(){
     }
     // اتجاه الرسم: ظهره للكاميرا إذا ابتعد عنها، ووجهه إذا اقترب، ويلتفت يمينًا ويسارًا
     if(spd>.5){const away=(P.vx*fx+P.vz*fz)/spd,side=(P.vx*rx+P.vz*rz)/spd;P.view={back:away>.35,side,flip:side<-.25?-1:side>.25?1:(P.view?P.view.flip:1)}}else if(P.view)P.view.side=0;
-    if(W2.gust&&!S.modal){let nx=P.x+STORM.dir.x*3.2*dt,nz=P.z+STORM.dir.y*3.2*dt;
-      for(const c of colliders){const dx=nx-c.x,dz=nz-c.z,d=Math.hypot(dx,dz),m=c.r+.6;if(d<m&&d>0){nx=c.x+dx/d*m;nz=c.z+dz/d*m}}
-      const rr=Math.hypot(nx,nz);if(rr>112){nx*=112/rr;nz*=112/rr}P.x=nx;P.z=nz}
     if(((t/250)|0)!==S._lt){S._lt=(t/250)|0;updateLbl()}
     flags.forEach(fl=>{const p=fl.m.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=fl.base[i*3];p.setZ(i,Math.sin(x*2.2-t*.006)*.16*x/2.4)}p.needsUpdate=true});
     const gy=heightAt(P.x,P.z);
@@ -1411,7 +1398,7 @@ function loop(){
     // الكاميرا
     const cx=P.x-fx*7.5,cz=P.z-fz*7.5,cy=Math.max(P.y+3.8,heightAt(cx,cz)+1.5);
     camera.position.lerp(new THREE.Vector3(cx,cy,cz),Math.min(1,dt*6));camera.lookAt(P.x,P.y+1.5,P.z);
-    sun.position.set(P.x+60,P.y+90,P.z+40);sun.target.position.set(P.x,P.y,P.z);
+    sun.position.set(P.x+STORM.sunDir.x,P.y+STORM.sunDir.y,P.z+STORM.sunDir.z);sun.target.position.set(P.x,P.y,P.z);
     for(let i=puffs.length-1;i>=0;i--){const q=puffs[i];q.life+=dt;q.p.position.y+=dt*.6;const sc=.5+q.life*1.6;q.p.scale.set(sc,sc,1);q.p.material.opacity=Math.max(0,.7-q.life*1.4);if(q.life>.5){scene.remove(q.p);puffs.splice(i,1)}}
     // المحطات ولهب المواقد
     flames.forEach(f=>{const k=1+Math.sin(t/90+f.ph)*.15+Math.sin(t/37+f.ph)*.08;f.fl.scale.set(1,k,1);f.fl2.scale.set(1,k*1.1,1);f.lt.intensity=14+k*6});
