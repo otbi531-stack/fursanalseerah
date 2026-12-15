@@ -51,6 +51,9 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
 .qcard .tag{font-size:13px;color:#8a6420;font-weight:700}
 .qcard h2{font-size:20px;margin:6px 0 12px;line-height:1.6}
 .opt{display:block;text-align:right;background:#f3e6c8;box-shadow:0 3px 0 #c9b083;margin:7px 0;font-size:16px}
+.claim{background:#fff;border:2px dashed #c9a35a;border-radius:14px;padding:12px;font-size:18px;font-weight:700;line-height:1.7;margin:4px 0 8px}
+.tfhint{font-size:14px;color:#8a6420;margin-bottom:4px}
+.tfrow{display:flex;gap:10px}.tfrow .opt{flex:1;text-align:center;font-size:20px;padding:14px 0}
 .opt.right{background:var(--green);color:#fff;box-shadow:0 3px 0 #23784a}
 .opt.wrong{background:var(--red);color:#fff;box-shadow:0 3px 0 #8f2c29}
 .info{background:#f0e0b8;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px;line-height:1.8;display:none}
@@ -102,7 +105,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
     <button class="alt" id="btnWard">معرض الملابس التاريخية — رصيدك <span id="bankLbl">٠</span> ⭐</button>
     <div class="err" id="homeErr"></div>
     <div class="roadmap" id="roadmap"></div>
-    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 1.8</div>
+    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 1.9</div>
     <div style="font-size:10px;opacity:.55;margin-top:12px;line-height:1.6">تضاريس بدر الحقيقية: AWS Terrain Tiles (Mapzen) — صور الأقمار الصناعية: Sentinel-2 cloudless 2020 من EOX IT Services، وفيها بيانات Copernicus Sentinel المعدّلة</div>
   </div>
 </div>
@@ -1018,8 +1021,8 @@ function buildStations(){
     const lbl=makeLabel(p.name,'#ffe08a');lbl.position.y=5.2;
     const star=makeLabel('⭐','#fff','rgba(0,0,0,0)',128);star.position.y=2.3;star.scale.set(1.4,1.4,1);
     g.add(ring,light,lbl,star);g.position.set(x,y,z);scene.add(g);
-    const q=QS[p.q[Math.floor(rnd()*p.q.length)]],opts=shuffle(q.o.map((t,j)=>({t,ok:j===0})),rnd);
-    stations.push({x,z,g,ring,star,light,q,opts,name:p.name});
+    const q=QS[p.q[Math.floor(rnd()*p.q.length)]],truth=rnd()<.5,claim=truth?q.o[0]:q.o[1+Math.floor(rnd()*(q.o.length-1))];
+    stations.push({x,z,g,ring,star,light,q,truth,claim,name:p.name});
   });
 }
 
@@ -1256,19 +1259,23 @@ function openQuestion(i){
   $('qTag').textContent=`${st.name} — محطة ${ar(Object.keys(S.answered).length+1)} من ${ar(STATIONS)}`;
   $('qText').textContent=st.q.q;$('qInfo').style.display='none';$('qNext').style.display='none';
   const box=$('qOpts');box.innerHTML='';
-  st.opts.forEach(o=>{
-    const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+  const cl=document.createElement('div');cl.className='claim';cl.textContent='«'+st.claim+'»';box.appendChild(cl);
+  const hint=document.createElement('div');hint.className='tfhint';hint.textContent='هل هذه الإجابة صحيحة؟';box.appendChild(hint);
+  const row=document.createElement('div');row.className='tfrow';box.appendChild(row);
+  [[true,'✓ صح'],[false,'✗ خطأ']].forEach(([val,label])=>{
+    const b=document.createElement('button');b.className='opt tf';b.textContent=label;b.dataset.v=val?1:0;
     b.onclick=()=>{
       if(S.answered[i]!==undefined)return;
-      S.answered[i]=o.ok;if(o.ok)S.stars++;
-      [...box.children].forEach((c,k)=>{if(st.opts[k].ok)c.classList.add('right');else if(c===b)c.classList.add('wrong')});
-      $('qInfo').innerHTML=(o.ok?'<b>إجابة صحيحة! +١ ⭐</b><br>':'<b>ليست الإجابة الصحيحة.</b><br>')+st.q.i;
+      const ok=(val===st.truth);
+      S.answered[i]=ok;if(ok)S.stars++;
+      [...row.children].forEach(c=>{if((c.dataset.v==='1')===st.truth)c.classList.add('right');else if(c===b)c.classList.add('wrong')});
+      $('qInfo').innerHTML=(ok?'<b>أحسنت! +١ ⭐</b><br>':'<b>ليست الإجابة الصحيحة.</b><br>')+(st.truth?'':'الإجابة الصحيحة: <b>'+esc(st.q.o[0])+'</b><br>')+st.q.i;
       $('qInfo').style.display='block';$('qNext').style.display='block';
-      st.ring.material.color.set(o.ok?0x3fae6a:0x888888);st.ring.material.emissive.set(o.ok?0x1f8a4a:0x222222);
-      st.star.visible=false;st.light.intensity=o.ok?10:0;
+      st.ring.material.color.set(ok?0x3fae6a:0x888888);st.ring.material.emissive.set(ok?0x1f8a4a:0x222222);
+      st.star.visible=false;st.light.intensity=ok?10:0;
       afterAnswer();
     };
-    box.appendChild(b);
+    row.appendChild(b);
   });
   $('qModal').classList.add('show');
 }
