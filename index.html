@@ -23,7 +23,7 @@ button.alt{background:#efe2c6;box-shadow:0 4px 0 #a89268}
 button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.3)}
 .row{display:flex;gap:8px}
 .err{color:#ffb4a8;min-height:22px;font-size:14px}
-.journeys{display:flex;gap:10px;margin-bottom:14px}
+.journeys{display:flex;gap:8px;margin-bottom:14px}
 .jcard{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;background:rgba(255,255,255,.06);color:#fff;border:2px solid rgba(255,255,255,.15);box-shadow:none;margin:0}
 .jcard.on{background:rgba(242,193,78,.2);border-color:var(--gold)}
 .jcard .jic{font-size:30px;line-height:1.2}.jcard .jletters{font-size:24px;font-weight:900;color:var(--gold);letter-spacing:2px}
@@ -96,6 +96,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
 <div class="screen show" id="home">
   <div class="panel">
     <div class="journeys">
+      <button class="jcard" id="jT"><span class="jic">🕋</span><b>رحلة التوحيد</b><small>معالم ووقائع</small></button>
       <button class="jcard" id="jG"><span class="jic">🏕️</span><b>فرسان السيرة</b><small>رحلة الغزوات</small></button>
       <button class="jcard" id="jL"><span class="jic jletters">أ ب ت</span><b>رحلة الحروف</b><small>صحابة رسول الله ﷺ</small></button>
     </div>
@@ -114,7 +115,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
     <button class="alt" id="btnWard">معرض الملابس التاريخية — رصيدك <span id="bankLbl">٠</span> ⭐</button>
     <div class="err" id="homeErr"></div>
     <div class="roadmap" id="roadmap"></div>
-    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 2.5</div>
+    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 2.6</div>
     <div style="font-size:10px;opacity:.55;margin-top:12px;line-height:1.6">تضاريس بدر الحقيقية: AWS Terrain Tiles (Mapzen) — صور الأقمار الصناعية: Sentinel-2 cloudless 2020 من EOX IT Services، وفيها بيانات Copernicus Sentinel المعدّلة</div>
   </div>
 </div>
@@ -185,7 +186,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
     <div style="font-size:54px">🌟</div>
     <h1 style="font-size:30px">أحسنت يا فارس!</h1>
     <div class="sub" id="nextMsg"></div>
-    <button id="nextGo" onclick="location.search='?s='+(new URLSearchParams(location.search).get('s')||'badr')">العودة للرئيسية</button>
+    <button id="nextGo" onclick="location.search='?s='+(new URLSearchParams(location.search).get('s')||'T1')">العودة للرئيسية</button>
   </div>
 </div>
 
@@ -618,14 +619,107 @@ const LSTAGES=[
  {q:'كيف عرف النبي ﷺ سؤال وابصة؟',o:['أخبره بسؤاله قبل أن يتكلم','قرأه في ورقة','سمعه من غيره','لم يعرفه'],i:'قال له النبي ﷺ: «جئتَ تسأل عن البرّ والإثم؟» قبل أن يسأل.'},
  {q:'ماذا قال النبي ﷺ لآل ياسر وهم يُعذَّبون في مكة؟',o:['«صبرًا آل ياسر فإن موعدكم الجنة»','«ارجعوا عن دينكم»','«اهربوا إلى الشام»','لم يقل شيئًا'],i:'مرّ بهم النبي ﷺ فبشّرهم: «صبرًا آل ياسر فإن موعدكم الجنة».'},
  {q:'من هي سمية زوجة ياسر رضي الله عنهما؟',o:['أول شهيدة في الإسلام','أول من هاجر','أول من أذّن','أول من كتب المصحف'],i:'ثبتت سمية أم عمار على دينها فكانت أول شهيدة في الإسلام.'}]}];
-const ALLSTAGES=[...GSTAGES,...LSTAGES];
-const JOURNEY=/^L\d/.test(new URLSearchParams(location.search).get('s')||'')?'letters':'ghazawat';
-const STAGES=JOURNEY==='letters'?LSTAGES:GSTAGES;
+const TSTAGES=[
+{id:'T1',journey:'tawheed',name:'مكة — بيت التوحيد',year:'إبراهيم وإسماعيل عليهما السلام',lat:21.4225,lon:39.8262,sat:false,sand:[0.74, 0.63, 0.48],rock:0x6b5444,rockRGB:[0.37, 0.3, 0.25],
+ intro:'هنا رفع إبراهيم وإسماعيل عليهما السلام قواعد البيت ليُعبد الله وحده! زُر المعالم قبل غروب الشمس.',
+ places:[
+  {kind:'kaaba',name:'الكعبة المشرّفة',x:0,z:34,q:[0,1]},
+  {kind:'zamzam',name:'بئر زمزم',x:-30,z:20,q:[2,3]},
+  {kind:'safa',name:'الصفا والمروة',x:-58,z:-30,q:[4,5]},
+  {kind:'maqam',name:'مقام إبراهيم',x:30,z:14,q:[6,7]},
+  {kind:'pass',name:'وادٍ غير ذي زرع',x:-20,z:-78,q:[8,9]},
+  {kind:'rockface',name:'جبال مكة',x:56,z:-50,q:[10,11]}],
+ qs:[
+ {q:'من الذي رفع قواعد الكعبة المشرّفة؟',o:['إبراهيم وإسماعيل عليهما السلام','نوح عليه السلام','قريش في الجاهلية','الملوك القدماء'],i:'قال تعالى: ﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ﴾.'},
+ {q:'لماذا بُنيت الكعبة؟',o:['ليُعبد الله وحده لا شريك له','لتكون سوقًا للتجارة','لتكون قصرًا للملوك','لتوضع فيها الأصنام'],i:'قال تعالى: ﴿وَإِذْ بَوَّأْنَا لِإِبْرَاهِيمَ مَكَانَ الْبَيْتِ أَن لَّا تُشْرِكْ بِي شَيْئًا﴾.'},
+ {q:'لمن نبع ماء زمزم أول مرة؟',o:['لإسماعيل عليه السلام وأمه هاجر','لقريش','لأهل الطائف','لقافلة تجارية'],i:'تفجّر ماء زمزم لإسماعيل وأمه هاجر في وادٍ لا ماء فيه، رحمةً من الله.'},
+ {q:'ماذا قالت هاجر حين علمت أن الله أمر إبراهيم أن يتركهما في الوادي؟',o:['«إذن لا يضيّعنا»','«سأرجع إلى أهلي»','«لن أبقى هنا»','«سأبحث عن ملك يحمينا»'],i:'قالت: «إذن لا يضيّعنا» (رواه البخاري) — وهذا هو التوكل الصادق على الله.'},
+ {q:'لماذا يسعى الحجاج والمعتمرون بين الصفا والمروة؟',o:['طاعةً لله واقتداءً بسعي هاجر','لأنها رياضة فقط','للتجارة','للتبرّك بالحجارة'],i:'قال تعالى: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ﴾، وأصل السعي سعي هاجر تبحث عن الماء.'},
+ {q:'كم مرة سعت هاجر بين الصفا والمروة تبحث عن الماء؟',o:['سبع مرات','مرة واحدة','ثلاث مرات','عشر مرات'],i:'سعت هاجر سبعة أشواط، ولذلك صار السعي سبعة أشواط.'},
+ {q:'ما مقام إبراهيم؟',o:['الحجر الذي قام عليه إبراهيم وهو يبني الكعبة','بيت إبراهيم','قبر إبراهيم','جبل قرب مكة'],i:'مقام إبراهيم هو الحجر الذي كان يقوم عليه وهو يبني، قال تعالى: ﴿وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى﴾.'},
+ {q:'بماذا دعا إبراهيم عليه السلام لنفسه ولبنيه؟',o:['﴿وَاجْنُبْنِي وَبَنِيَّ أَن نَّعْبُدَ الْأَصْنَامَ﴾','أن يكونوا ملوكًا','أن يكثر مالهم','أن يسكنوا القصور'],i:'خاف إبراهيم — وهو خليل الله — من الشرك، فدعا الله أن يجنّبه وبنيه عبادة الأصنام.'},
+ {q:'ماذا فعل إبراهيم عليه السلام بأصنام قومه؟',o:['كسّرها إلا كبيرًا لهم','زيّنها','عبدها معهم','باعها في السوق'],i:'قال تعالى: ﴿فَجَعَلَهُمْ جُذَاذًا إِلَّا كَبِيرًا لَّهُمْ لَعَلَّهُمْ إِلَيْهِ يَرْجِعُونَ﴾ ليبيّن لهم أنها لا تنفع ولا تضر.'},
+ {q:'ماذا قال الله للنار حين أُلقي فيها إبراهيم عليه السلام؟',o:['﴿يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ﴾','اشتعلي أكثر','انطفئي بعد سنة','لم يقل شيئًا'],i:'نجّى الله إبراهيم من النار لأنه ثبت على التوحيد.'},
+ {q:'ما اللقب الذي شرّف الله به إبراهيم عليه السلام؟',o:['خليل الله','كليم الله','روح الله','سيف الله'],i:'قال تعالى: ﴿وَاتَّخَذَ اللَّهُ إِبْرَاهِيمَ خَلِيلًا﴾.'},
+ {q:'ما معنى التوحيد؟',o:['إفراد الله بالعبادة وحده لا شريك له','كثرة الكلام','حب السفر','جمع المال'],i:'التوحيد أن نعبد الله وحده لا نشرك به شيئًا، وهو دعوة جميع الأنبياء.'}]},
+
+{id:'T2',journey:'tawheed',name:'غار حراء — بدء الوحي',year:'بداية البعثة',lat:21.4575,lon:39.8592,sat:false,sand:[0.72, 0.61, 0.47],rock:0x5e4a3c,rockRGB:[0.35, 0.28, 0.23],
+ intro:'في جبل النور نزل الوحي بأول كلمة: اقرأ! زُر الغار والمعالم قبل غروب الشمس.',
+ places:[
+  {kind:'cave',name:'غار حراء',x:-10,z:-46,q:[0,1]},
+  {kind:'rockface',name:'جبل النور',x:-62,z:-44,q:[2,3]},
+  {kind:'house',name:'بيت خديجة',x:60,z:-46,q:[4,5]},
+  {kind:'safa',name:'جبل الصفا',x:-62,z:42,q:[6,7]},
+  {kind:'house',name:'دار الأرقم',x:58,z:44,q:[8,9]},
+  {kind:'pass',name:'شِعب أبي طالب',x:4,z:80,q:[10,11]}],
+ qs:[
+ {q:'ماذا كان النبي ﷺ يفعل في غار حراء قبل نزول الوحي؟',o:['يتعبّد الله الليالي ذوات العدد','يرعى الغنم','يتاجر','ينام فقط'],i:'كان النبي ﷺ يخلو في غار حراء فيتحنّث — أي يتعبّد — الليالي ذوات العدد (رواه البخاري).'},
+ {q:'ما أول ما نزل من القرآن الكريم؟',o:['﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾','سورة الفاتحة','آية الكرسي','سورة الإخلاص'],i:'أول ما نزل قوله تعالى: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ من سورة العلق.'},
+ {q:'في أي جبل يقع غار حراء؟',o:['جبل النور','جبل أحد','جبل عرفات','جبل ثور'],i:'يقع غار حراء في جبل النور شمال شرق مكة.'},
+ {q:'من الملَك الذي نزل بالوحي على النبي ﷺ؟',o:['جبريل عليه السلام','ميكائيل عليه السلام','إسرافيل عليه السلام','ملك الجبال'],i:'جبريل عليه السلام هو الموكَّل بالوحي، نزل على النبي ﷺ في غار حراء.'},
+ {q:'إلى من ذهبت خديجة بالنبي ﷺ بعد نزول الوحي؟',o:['إلى ابن عمها ورقة بن نوفل','إلى أبي جهل','إلى ملك الحبشة','إلى أبي لهب'],i:'انطلقت به خديجة إلى ورقة بن نوفل، وكان عالمًا بالكتب السابقة.'},
+ {q:'ماذا قال ورقة بن نوفل حين سمع ما رآه النبي ﷺ؟',o:['«هذا الناموس الذي أنزل الله على موسى»','«هذا حلم»','«لا تخبر أحدًا»','«هذا سحر»'],i:'عرف ورقة أن الذي جاءه هو جبريل الذي جاء الأنبياء من قبله.'},
+ {q:'ماذا فعل النبي ﷺ على جبل الصفا حين نزل ﴿وَأَنذِرْ عَشِيرَتَكَ الْأَقْرَبِينَ﴾؟',o:['صعد الصفا ونادى قريشًا يدعوهم إلى توحيد الله','بنى بيتًا','نام فيه','زرع نخلة'],i:'صعد النبي ﷺ الصفا ونادى بطون قريش ودعاهم إلى عبادة الله وحده (رواه البخاري).'},
+ {q:'بماذا كان النبي ﷺ يدعو الناس في أسواق مكة؟',o:['«قولوا لا إله إلا الله تفلحوا»','«اجمعوا المال»','«اتركوا مكة»','«اعبدوا الأصنام»'],i:'كان ﷺ يقول: «يا أيها الناس قولوا لا إله إلا الله تفلحوا» (رواه أحمد).'},
+ {q:'ما كانت دار الأرقم بن أبي الأرقم؟',o:['مكانًا يجتمع فيه المسلمون سرًّا ليتعلموا الإسلام','سوقًا كبيرًا','حصنًا للحرب','بئرًا للماء'],i:'كانت دار الأرقم عند الصفا، يجتمع فيها النبي ﷺ بأصحابه سرًّا في أول الدعوة.'},
+ {q:'كم سنة استمرت الدعوة سرًّا تقريبًا؟',o:['ثلاث سنين','شهرًا واحدًا','عشرين سنة','لم تكن سرًّا أبدًا'],i:'دعا النبي ﷺ سرًّا نحو ثلاث سنين، ثم أمره الله بالجهر بالدعوة.'},
+ {q:'ماذا حدث في شِعب أبي طالب؟',o:['حاصرت قريش النبي ﷺ وبني هاشم نحو ثلاث سنين','أقيم فيه سوق عكاظ','بُنيت فيه الكعبة','نزل فيه أول الوحي'],i:'قاطعت قريش بني هاشم وحاصرتهم في الشعب لأنهم لم يسلّموا النبي ﷺ، فصبروا حتى نُقضت الصحيفة.'},
+ {q:'ما معنى «لا إله إلا الله»؟',o:['لا معبود بحقّ إلا الله','لا خالق إلا الأصنام','الله موجود فقط','كلمة تقال بلا معنى'],i:'«لا إله» تنفي العبادة عن كل ما سوى الله، و«إلا الله» تثبتها لله وحده — وهي كلمة التوحيد.'}]},
+
+{id:'T3',journey:'tawheed',name:'الهجرة وأول مسجد',year:'السنة الأولى للهجرة',lat:24.4393,lon:39.6173,sat:false,sand:[0.76, 0.64, 0.47],rock:0x4a3d34,rockRGB:[0.29, 0.24, 0.2],
+ intro:'وصل النبي ﷺ إلى المدينة فكان أول عمله بناء المساجد! زُر المعالم قبل غروب الشمس.',
+ places:[
+  {kind:'caravan',name:'طريق الهجرة',x:-10,z:-46,q:[0,1]},
+  {kind:'mosque',name:'مسجد قباء',x:-62,z:-44,q:[2,3]},
+  {kind:'mosque',name:'المسجد النبوي',x:60,z:-46,q:[4,5],big:true},
+  {kind:'house',name:'دار أبي أيوب الأنصاري',x:-62,z:42,q:[6,7]},
+  {kind:'grove',name:'نخيل المدينة',x:58,z:44,q:[8,9]},
+  {kind:'pass',name:'ثنيّات الوداع',x:4,z:80,q:[10,11]}],
+ qs:[
+ {q:'ماذا قال النبي ﷺ لأبي بكر في غار ثور حين اقترب المشركون؟',o:['﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾','«اهرب بسرعة»','«سنقاتلهم»','«لنرجع إلى مكة»'],i:'قال تعالى: ﴿إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾ — ثقةً بالله وتوكلًا عليه.'},
+ {q:'ما معنى قول النبي ﷺ: «ما ظنّك باثنين الله ثالثهما»؟',o:['أن الله معهما بحفظه ونصره فلا خوف عليهما','أن معهما رجلًا ثالثًا','أنهما سيفترقان','أنهما ضائعان'],i:'هذا من حسن الظن بالله والتوكل عليه (رواه البخاري ومسلم).'},
+ {q:'ما أول مسجد بُني في الإسلام؟',o:['مسجد قباء','المسجد الأقصى','مسجد الحديبية','مسجد تبوك'],i:'بنى النبي ﷺ مسجد قباء أول ما وصل في هجرته، فكان أول مسجد في الإسلام.'},
+ {q:'ما أجر من تطهّر في بيته ثم صلّى في مسجد قباء؟',o:['كأجر عمرة','لا أجر له','كأجر سنة صيام','كأجر الحج مرتين'],i:'قال النبي ﷺ: «من تطهّر في بيته ثم أتى مسجد قباء فصلّى فيه صلاة كان له كأجر عمرة» (رواه ابن ماجه).'},
+ {q:'ما أول عمل قام به النبي ﷺ حين وصل إلى المدينة؟',o:['بناء المسجد النبوي','بناء قصر','حفر خندق','بناء سوق'],i:'بدأ النبي ﷺ ببناء المسجد، فالمسجد بيت عبادة الله ومكان العلم واجتماع المسلمين.'},
+ {q:'من أي شيء كانت أعمدة المسجد النبوي وسقفه أول بنائه؟',o:['أعمدة من جذوع النخل وسقف من الجريد','رخام وذهب','حديد','زجاج'],i:'بُني المسجد باللَّبِن، وأعمدته جذوع النخل، وسقفه الجريد (رواه البخاري).'},
+ {q:'عند دار من نزل النبي ﷺ أول وصوله المدينة؟',o:['أبي أيوب الأنصاري','أبي جهل','عبد الله بن أُبيّ','أبي سفيان'],i:'بركت الناقة عند دار بني النجار، فنزل النبي ﷺ عند أبي أيوب الأنصاري رضي الله عنه.'},
+ {q:'لماذا قال النبي ﷺ عن ناقته: «دعوها فإنها مأمورة»؟',o:['لأنها تسير حيث يأمرها الله','لأنها متعبة','لأنها جائعة','لأنها ضلّت الطريق'],i:'ترك النبي ﷺ الناقة تختار المكان بأمر الله، حتى لا يُحرج أحدًا من الأنصار.'},
+ {q:'بين من آخى النبي ﷺ بعد الهجرة؟',o:['بين المهاجرين والأنصار','بين قريش وثقيف','بين الروم والفرس','لم يؤاخِ بين أحد'],i:'آخى النبي ﷺ بين المهاجرين والأنصار، فصاروا إخوة في الله.'},
+ {q:'من هو المهاجر الحقيقي كما قال النبي ﷺ؟',o:['«من هجر ما نهى الله عنه»','من سافر كثيرًا','من ترك أهله فقط','من سكن البادية'],i:'قال النبي ﷺ: «والمهاجر من هجر ما نهى الله عنه» (رواه البخاري).'},
+ {q:'كم ليلة أقام النبي ﷺ في قباء قبل أن يدخل المدينة؟',o:['أربع عشرة ليلة تقريبًا','سنة كاملة','ليلة واحدة','شهرين'],i:'أقام النبي ﷺ في بني عمرو بن عوف بقباء أربع عشرة ليلة (رواه البخاري)، وأسّس فيها المسجد.'},
+ {q:'إلى أين كانت قبلة المسلمين أولًا ثم أمرهم الله بالتوجه إلى الكعبة؟',o:['بيت المقدس','اليمن','الشام كلها','لم تكن لهم قبلة'],i:'صلّى المسلمون إلى بيت المقدس نحو ستة عشر أو سبعة عشر شهرًا، ثم أمر الله بالتوجه إلى الكعبة.'}]},
+
+{id:'T4',journey:'tawheed',name:'حجّة الوداع — عرفات',year:'السنة العاشرة للهجرة',lat:21.3549,lon:39.9841,sat:false,sand:[0.75, 0.64, 0.49],rock:0x5e4a3c,rockRGB:[0.35, 0.28, 0.23],
+ intro:'في عرفات أعلن النبي ﷺ التوحيد في حجة الوداع! زُر المشاعر قبل غروب الشمس.',
+ places:[
+  {kind:'rockface',name:'جبل الرحمة',x:-10,z:-46,q:[0,1]},
+  {kind:'camp',name:'نَمِرة',x:-62,z:-44,q:[2,3],fab:'m',n:5,s:1},
+  {kind:'camp',name:'مِنى',x:60,z:-46,q:[4,5],fab:'m',n:7,s:1},
+  {kind:'pass',name:'مزدلفة',x:-62,z:42,q:[6,7]},
+  {kind:'banner',name:'خطبة الوداع',x:58,z:44,q:[8,9]},
+  {kind:'spring',name:'سُقيا الحجاج',x:4,z:80,q:[10,11]}],
+ qs:[
+ {q:'في أي سنة كانت حجة الوداع؟',o:['في السنة العاشرة للهجرة','في السنة الأولى للهجرة','في السنة الخامسة للهجرة','قبل الهجرة'],i:'حجّ النبي ﷺ حجة الوداع في السنة العاشرة للهجرة، ولم يحجّ بعد الهجرة غيرها.'},
+ {q:'ماذا قال النبي ﷺ عن الوقوف بعرفة؟',o:['«الحج عرفة»','«عرفة سنة فقط»','«لا حاجة لعرفة»','«عرفة للتجارة»'],i:'قال النبي ﷺ: «الحج عرفة» (رواه الترمذي وغيره)، فالوقوف بعرفة أعظم أركان الحج.'},
+ {q:'ما التلبية التي كان النبي ﷺ يرددها؟',o:['«لبيك اللهم لبيك، لبيك لا شريك لك لبيك»','«أنا هنا»','«نحن مسافرون»','«مرحبًا بالحجاج»'],i:'تلبية النبي ﷺ: «لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك، لا شريك لك».'},
+ {q:'ماذا تعني «لا شريك لك» في التلبية؟',o:['أن الله وحده المعبود لا يُعبد معه أحد','أن الحاج ليس معه أصحاب','أن الحج بلا رفقة','لا تعني شيئًا'],i:'التلبية إعلان للتوحيد، فالحاج يعلن أنه لا يعبد إلا الله.'},
+ {q:'ماذا يفعل الحجاج في مِنى؟',o:['يبيتون فيها ويرمون الجمرات','يصطادون','يبنون البيوت','يتاجرون فقط'],i:'يبيت الحجاج في منى أيام التشريق ويرمون الجمرات ذكرًا لله.'},
+ {q:'ماذا كان النبي ﷺ يقول ليعلّم الناس مناسك الحج؟',o:['«خذوا عني مناسككم»','«افعلوا ما شئتم»','«الحج صعب فاتركوه»','«اسألوا غيري»'],i:'قال النبي ﷺ: «لتأخذوا مناسككم» (رواه مسلم)، فالعبادة تؤخذ عن النبي ﷺ.'},
+ {q:'ماذا يفعل الحجاج في مزدلفة؟',o:['يبيتون فيها ويصلّون المغرب والعشاء جمعًا','يقفون بعرفة','يطوفون بالكعبة','يذبحون الهدي'],i:'بعد غروب الشمس يوم عرفة ينزل الحجاج مزدلفة فيصلّون المغرب والعشاء جمعًا ويبيتون.'},
+ {q:'أي عبادة نفعلها في مزدلفة كما في قوله تعالى: ﴿فَاذْكُرُوا اللَّهَ عِندَ الْمَشْعَرِ الْحَرَامِ﴾؟',o:['ذكر الله','اللعب','النوم فقط','البيع والشراء'],i:'أمر الله بذكره عند المشعر الحرام في مزدلفة.'},
+ {q:'ما الآية التي نزلت يوم عرفة في حجة الوداع؟',o:['﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾','﴿اقْرَأْ بِاسْمِ رَبِّكَ﴾','﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾','﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾'],i:'نزلت يوم عرفة وكان يوم جمعة: ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي﴾ (رواه البخاري).'},
+ {q:'ماذا قال النبي ﷺ في خطبة الوداع عن دماء المسلمين وأموالهم؟',o:['«إن دماءكم وأموالكم حرام عليكم»','«خذوا ما شئتم»','لم يذكرها','«الأموال للأقوياء»'],i:'قال النبي ﷺ: «إن دماءكم وأموالكم حرام عليكم كحرمة يومكم هذا» (رواه مسلم).'},
+ {q:'بماذا ختم النبي ﷺ خطبته حين قال: «ألا هل بلّغت؟» فقالوا: نعم؟',o:['«اللهم اشهد»','«أنا متعب»','«انصرفوا»','سكت'],i:'رفع النبي ﷺ إصبعه إلى السماء وقال: «اللهم اشهد» ثلاثًا (رواه مسلم).'},
+ {q:'ما خير الدعاء كما أخبر النبي ﷺ؟',o:['دعاء يوم عرفة','دعاء آخر الليل فقط','دعاء السوق','لا يوجد دعاء أفضل'],i:'قال النبي ﷺ: «خير الدعاء دعاء يوم عرفة، وخير ما قلت أنا والنبيون من قبلي: لا إله إلا الله وحده لا شريك له…» (رواه الترمذي).'}]}];
+const ALLSTAGES=[...TSTAGES,...GSTAGES,...LSTAGES];
+const _sp=new URLSearchParams(location.search).get('s')||'';
+const JOURNEY=/^L\d/.test(_sp)?'letters':/^T\d/.test(_sp)||!_sp?'tawheed':'ghazawat';
+const STAGES=JOURNEY==='letters'?LSTAGES:JOURNEY==='tawheed'?TSTAGES:GSTAGES;
 
 const store={get(k,d){try{const v=localStorage.getItem('fursan_'+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem('fursan_'+k,JSON.stringify(v))}catch(e){}}};
 const QP=new URLSearchParams(location.search);
-let UNLOCKED=store.get('unlocked',['badr']);if(!UNLOCKED.includes('L1'))UNLOCKED.push('L1');
+let UNLOCKED=store.get('unlocked',['badr']);['L1','T1'].forEach(x=>{if(!UNLOCKED.includes(x))UNLOCKED.push(x)});
 {const mx=Math.max(0,...UNLOCKED.map(id=>STAGES.findIndex(x=>x.id===id)));STAGES.slice(0,mx+1).forEach(x=>{if(!UNLOCKED.includes(x.id))UNLOCKED.push(x.id)});store.set('unlocked',UNLOCKED)}
 const STG=STAGES.find(s=>s.id===QP.get('s')&&UNLOCKED.includes(s.id))||STAGES.find(s=>s.id===QP.get('s')&&QP.get('g'))||STAGES[0];
 const STAGE_I=STAGES.indexOf(STG),NEXT=STAGES[STAGE_I+1]||null,QS=STG.qs;
@@ -645,11 +739,13 @@ const AR='٠١٢٣٤٥٦٧٨٩';const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
 $('roadmap').innerHTML=STAGES.map(s=>{const u=UNLOCKED.includes(s.id),cur=s.id===STG.id;
   return `<span class="${u?'open':''}${cur?' cur':''}" ${u?`data-s="${s.id}"`:''}>${u?'':'🔒 '}${s.name}</span>`}).join('');
 document.querySelectorAll('#roadmap [data-s]').forEach(el=>el.onclick=()=>{location.search='?s='+el.dataset.s});
-$(JOURNEY==='letters'?'jL':'jG').classList.add('on');
-['jG','jL'].forEach(id=>$(id).onclick=()=>{const list=id==='jL'?LSTAGES:GSTAGES;const u=list.filter(x=>UNLOCKED.includes(x.id));location.search='?s='+(u[u.length-1]||list[0]).id});
+$(JOURNEY==='letters'?'jL':JOURNEY==='tawheed'?'jT':'jG').classList.add('on');
+['jT','jG','jL'].forEach(id=>$(id).onclick=()=>{const list=id==='jL'?LSTAGES:id==='jT'?TSTAGES:GSTAGES;const u=list.filter(x=>UNLOCKED.includes(x.id));location.search='?s='+(u[u.length-1]||list[0]).id});
+if(JOURNEY==='tawheed'){document.querySelector('#home h1').textContent='رحلة التوحيد';
+  document.querySelector('#home .sub').textContent='رحلة في معالم مكة والمدينة والمشاعر حيث وقعت أحداث التوحيد — زُر المعالم وأجب عن أسئلتها واجمع النجوم وتأهّل عبر الشعاع الذهبي';}
 if(JOURNEY==='letters'){document.querySelector('#home h1').textContent='رحلة الحروف';
   document.querySelector('#home .sub').textContent='ابحث في الساحة عن أيقونات الحروف، ولكل حرف صحابي أو صحابية — أجب عن السؤال واجمع النجوم وتأهّل عبر الشعاع الذهبي';}
-document.title=(JOURNEY==='letters'?'رحلة الحروف — ':'فرسان السيرة — ')+STG.name;$('stageNow').textContent=`المرحلة ${ar(STAGE_I+1)}: ${STG.name} (${STG.year})`;
+document.title=(JOURNEY==='letters'?'رحلة الحروف — ':JOURNEY==='tawheed'?'رحلة التوحيد — ':'فرسان السيرة — ')+STG.name;$('stageNow').textContent=`المرحلة ${ar(STAGE_I+1)}: ${STG.name} (${STG.year})`;
 
 /* ===================== الحالة ===================== */
 const TAB_ID=(()=>{try{let v=sessionStorage.getItem('fursan_tab');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('fursan_tab',v)}return v}catch(e){return Math.random().toString(36).slice(2,10)}})();
@@ -983,7 +1079,7 @@ function palm(x,z,rnd){
   g.position.set(x,heightAt(x,z),z);scene.add(g);colliders.push({x,z,r:.6});
 }
 function M0(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;return m}
-if(['badr','khaybar','tabuk','uhud','qaynuqa','nadir','qurayza'].includes(STG.id)||JOURNEY==='letters'){const rnd=mulberry(7);for(let i=0;i<16;i++){const a=rnd()*Math.PI*2,r=20+rnd()*14;palm(Math.cos(a)*r,Math.sin(a)*r,rnd)}}
+if(['badr','khaybar','tabuk','uhud','qaynuqa','nadir','qurayza'].includes(STG.id)||JOURNEY==='letters'||STG.id==='T3'){const rnd=mulberry(7);for(let i=0;i<16;i++){const a=rnd()*Math.PI*2,r=20+rnd()*14;palm(Math.cos(a)*r,Math.sin(a)*r,rnd)}}
 
 // ===== مواد واقعية مولّدة =====
 const stoneTex=canvasTex((x,n)=>{x.fillStyle='#a08566';x.fillRect(0,0,n,n);
@@ -1321,6 +1417,34 @@ function letter(p){
   for(const sd of [1,-1]){const f=new THREE.Mesh(new THREE.CircleGeometry(2.75,48),face);f.position.set(0,8.4,-4+sd*.19);if(sd<0)f.rotation.y=Math.PI;g.add(f)}
   colL(g,0,-4,2.8);
 }
+// غار في جبل: صخور كبيرة متراكبة وفتحة مظلمة
+function cave(p){
+  const g=placeGroup(p.x,p.z,faceCenter(p));
+  const rs=[[0,3.2,-9,6.5,61],[-5,2.2,-7,4.6,62],[5,2.4,-7.5,4.8,63],[-2.5,6.5,-10,4.4,64],[3,6,-9.5,4.2,65],[0,9,-11,3.6,66]];
+  rs.forEach(([x,y,z,r,sd])=>{const a=makeRock(r,sd);a.position.set(x,gy(g,x,z)+y-1,z);g.add(a)});
+  const dark=new THREE.MeshBasicMaterial({color:0x0d0906});
+  const mouth=new THREE.Mesh(new THREE.CircleGeometry(1.4,20),dark);mouth.scale.set(.8,1.25,1);mouth.position.set(0,gy(g,0,-3.2)+1.6,-3.15);g.add(mouth);
+  for(let i=0;i<4;i++){const st=makeRock(.6,70+i);st.position.set(-1.6+i*1.05,gy(g,-1.6+i,-1.2)+.1,-1.2+i%2*.4);g.add(st)}
+  colL(g,0,-8,6.5);
+}
+// مسجد أول الإسلام: جدار من اللبن، أعمدة من جذوع النخل، سقف من الجريد
+function mosque(p){
+  const g=placeGroup(p.x,p.z,faceCenter(p)),W=p.big?16:11,D=p.big?14:10,H=3;
+  const frond=new THREE.MeshStandardMaterial({color:0x8a7a4a,roughness:1});
+  [[0,-D,W*2,.6],[-W,-D/2,.6,D],[W,-D/2,.6,D]].forEach(([x,z,w,d])=>{const m=M(new THREE.BoxGeometry(w,H*.75,d),mudM,x,H*.375,z);g.add(m)});
+  for(let i=0;i<(p.big?6:4);i++)for(let j=0;j<2;j++){const x=-W+2+i*((W*2-4)/((p.big?6:4)-1)),z=-D+1.6+j*2.6;g.add(M(new THREE.CylinderGeometry(.2,.24,H,7),trunkM,x,H/2,z))}
+  const roof=M(new THREE.BoxGeometry(W*2,.25,5.6),frond,0,H,-D+2.9);g.add(roof);
+  for(let i=0;i<14;i++){const r=M(new THREE.BoxGeometry(.12,.12,5.8),trunkM,-W+1+i*(W*2-2)/13,H+.18,-D+2.9);g.add(r)}
+  colL(g,0,-D/2-1,Math.min(W,D)*.75);
+}
+// مقام إبراهيم: حجر على قاعدة صغيرة
+function maqam(p){
+  const g=placeGroup(p.x,p.z,faceCenter(p));
+  g.add(M(new THREE.CylinderGeometry(1.6,1.8,.5,20),stoneM,0,.25,-3));
+  const st=new THREE.MeshStandardMaterial({color:0x8d7a62,roughness:.9});
+  g.add(M(new THREE.BoxGeometry(1.1,.9,1.1),st,0,.95,-3));
+  colL(g,0,-3,1.9);
+}
 function hijr(p){
   const g=placeGroup(p.x,p.z,faceCenter(p));
   const sandstone=new THREE.MeshStandardMaterial({map:rockTex,color:0xd08a55,roughness:1});
@@ -1332,8 +1456,8 @@ function hijr(p){
 }
 function wellsPlace(p){} // آبار بدر تُبنى في وسط الساحة
 const BUILD={wellsPlace,arish:p=>arish(p.x,p.z),camp:p=>{const g=camp(p,p.fab==='q'?fabricQuraysh:fabricMuslim,p.n||4,p.s||1);for(let i=1;i<(p.fires||1);i++)campfire(g,(i%2?1:-1)*5*i,2+i)},
-  dune,caravan,archers,banner,rockface,wadi,trench,boulder,hillcamp,windcamp,fort,grove,spring,kaaba,zamzam,house,safa,pass,ambush,pen,hijr,market,tree,wellOne,catapult,vineyard,letter};
-const TRIG={wellsPlace:3.8,arish:7.5,camp:4,dune:5,caravan:6.5,archers:3.5,banner:2.5,rockface:3,wadi:4,trench:6,boulder:3.5,hillcamp:5,windcamp:6,fort:p=>(p.big?11:9),grove:3,spring:3,kaaba:5,zamzam:3,house:4,safa:3,pass:3,ambush:3,pen:3.5,hijr:4,market:5,tree:4.5,wellOne:4,catapult:4,vineyard:5,letter:4.5};
+  dune,caravan,archers,banner,rockface,wadi,trench,boulder,hillcamp,windcamp,fort,grove,spring,kaaba,zamzam,house,safa,pass,ambush,pen,hijr,market,tree,wellOne,catapult,vineyard,letter,cave,mosque,maqam};
+const TRIG={wellsPlace:3.8,arish:7.5,camp:4,dune:5,caravan:6.5,archers:3.5,banner:2.5,rockface:3,wadi:4,trench:6,boulder:3.5,hillcamp:5,windcamp:6,fort:p=>(p.big?11:9),grove:3,spring:3,kaaba:5,zamzam:3,house:4,safa:3,pass:3,ambush:3,pen:3.5,hijr:4,market:5,tree:4.5,wellOne:4,catapult:4,vineyard:5,letter:4.5,cave:5,mosque:7,maqam:3.2};
 
 // بناء المشهد
 if(STG.id==='badr'){[[-14,6],[12,-9],[5,15]].forEach(([x,z])=>well(x,z));basin(-6,-6)}
@@ -1556,6 +1680,7 @@ try{SND.on=store.get('sound',true)}catch(e){}
 function startSound(){
   if(SND.started)return;SND.started=true;$('sndBtn').style.display='block';
   try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)();SND.ctx.resume()}catch(e){} // يُنشأ داخل لمسة المستخدم ليعمل على الآيباد
+  if(JOURNEY==='tawheed'){$('sndBtn').style.display='none';return} // لا نشيد لرحلة التوحيد حتى يُضاف
   // النشيد خافت
   const el=new Audio(JOURNEY==='letters'?NASHEED_L:NASHEED);el.loop=true;el.volume=.16;SND.el=el;
   el.play().then(()=>{if(!SND.on)el.pause()}).catch(()=>{});
