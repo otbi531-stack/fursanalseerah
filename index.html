@@ -56,6 +56,9 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
 .qcard .tag{font-size:13px;color:#8a6420;font-weight:700}
 .qcard h2{font-size:20px;margin:6px 0 12px;line-height:1.6}
 .opt{display:block;text-align:right;background:#f3e6c8;box-shadow:0 3px 0 #c9b083;margin:7px 0;font-size:16px}
+.burst{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);animation:burst 1.2s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 80px)) scale(1) rotate(var(--rot))}}
+.tfrow .opt.right{flex:1}
 .claim{background:#fff;border:2px dashed #c9a35a;border-radius:14px;padding:12px;font-size:18px;font-weight:700;line-height:1.7;margin:4px 0 8px}
 .tfhint{font-size:14px;color:#8a6420;margin-bottom:4px}
 .tfrow{display:flex;gap:10px}.tfrow .opt{flex:1;text-align:center;font-size:20px;padding:14px 0}
@@ -115,7 +118,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
     <button class="alt" id="btnWard">معرض الملابس التاريخية — رصيدك <span id="bankLbl">٠</span> ⭐</button>
     <div class="err" id="homeErr"></div>
     <div class="roadmap" id="roadmap"></div>
-    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 2.6</div>
+    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 2.7</div>
     <div style="font-size:10px;opacity:.55;margin-top:12px;line-height:1.6">تضاريس بدر الحقيقية: AWS Terrain Tiles (Mapzen) — صور الأقمار الصناعية: Sentinel-2 cloudless 2020 من EOX IT Services، وفيها بيانات Copernicus Sentinel المعدّلة</div>
   </div>
 </div>
@@ -1734,6 +1737,16 @@ function renderRank(){
 }
 
 /* ===================== الأسئلة ===================== */
+
+// نجوم تتناثر من زر الجواب الصحيح
+function starBurst(el){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<26;i++){const sp=document.createElement('div');sp.className='burst';sp.textContent=i%3?'⭐':'✨';
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*170;
+    sp.style.left=cx+'px';sp.style.top=cy+'px';sp.style.fontSize=(18+Math.random()*18)+'px';
+    sp.style.setProperty('--dx',Math.cos(a)*d+'px');sp.style.setProperty('--dy',(Math.sin(a)*d-60)+'px');sp.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    sp.style.animationDelay=(Math.random()*.12)+'s';document.body.appendChild(sp);setTimeout(()=>sp.remove(),1500)}
+}
 function openQuestion(i){
   const st=stations[i];S.modal=true;input.f=input.r=0;drag=null;
   $('qTag').textContent=`${st.name} — محطة ${ar(Object.keys(S.answered).length+1)} من ${ar(STATIONS)}`;
@@ -1748,7 +1761,9 @@ function openQuestion(i){
       if(S.answered[i]!==undefined)return;
       const ok=(val===st.truth);
       S.answered[i]=ok;if(ok)S.stars++;
-      [...row.children].forEach(c=>{if((c.dataset.v==='1')===st.truth)c.classList.add('right');else if(c===b)c.classList.add('wrong')});
+      // يبقى زر الجواب الصحيح فقط، ويُحذف الآخر
+      [...row.children].forEach(c=>{if((c.dataset.v==='1')===st.truth)c.classList.add('right');else c.style.display='none'});
+      if(ok)starBurst(b);
       $('qInfo').innerHTML=(ok?'<b>أحسنت! +١ ⭐</b><br>':'<b>ليست الإجابة الصحيحة.</b><br>')+(st.truth?'':'الإجابة الصحيحة: <b>'+esc(st.q.o[0])+'</b><br>')+st.q.i;
       $('qInfo').style.display='block';$('qNext').style.display='block';
       st.ring.material.color.set(ok?0x3fae6a:0x888888);st.ring.material.emissive.set(ok?0x1f8a4a:0x222222);
