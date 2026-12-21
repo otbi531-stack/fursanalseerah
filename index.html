@@ -118,7 +118,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid 
     <button class="alt" id="btnWard">معرض الملابس التاريخية — رصيدك <span id="bankLbl">٠</span> ⭐</button>
     <div class="err" id="homeErr"></div>
     <div class="roadmap" id="roadmap"></div>
-    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 2.8</div>
+    <div id="ver" style="font-size:11px;opacity:.5;margin-top:8px">الإصدار 2.9</div>
     <div style="font-size:10px;opacity:.55;margin-top:12px;line-height:1.6">تضاريس بدر الحقيقية: AWS Terrain Tiles (Mapzen) — صور الأقمار الصناعية: Sentinel-2 cloudless 2020 من EOX IT Services، وفيها بيانات Copernicus Sentinel المعدّلة</div>
   </div>
 </div>
@@ -623,13 +623,13 @@ const LSTAGES=[
  {q:'ماذا قال النبي ﷺ لآل ياسر وهم يُعذَّبون في مكة؟',o:['«صبرًا آل ياسر فإن موعدكم الجنة»','«ارجعوا عن دينكم»','«اهربوا إلى الشام»','لم يقل شيئًا'],i:'مرّ بهم النبي ﷺ فبشّرهم: «صبرًا آل ياسر فإن موعدكم الجنة».'},
  {q:'من هي سمية زوجة ياسر رضي الله عنهما؟',o:['أول شهيدة في الإسلام','أول من هاجر','أول من أذّن','أول من كتب المصحف'],i:'ثبتت سمية أم عمار على دينها فكانت أول شهيدة في الإسلام.'}]}];
 const TSTAGES=[
-{id:'T1',journey:'tawheed',name:'مكة — بيت التوحيد',year:'إبراهيم وإسماعيل عليهما السلام',lat:21.4225,lon:39.8262,sat:false,sand:[0.74, 0.63, 0.48],rock:0x6b5444,rockRGB:[0.37, 0.3, 0.25],
+{id:'T1',journey:'tawheed',town:'makka',name:'مكة — بيت التوحيد',year:'إبراهيم وإسماعيل عليهما السلام',lat:21.4225,lon:39.8262,sat:false,sand:[0.74, 0.63, 0.48],rock:0x6b5444,rockRGB:[0.37, 0.3, 0.25],
  intro:'هنا رفع إبراهيم وإسماعيل عليهما السلام قواعد البيت ليُعبد الله وحده! زُر المعالم قبل غروب الشمس.',
  places:[
-  {kind:'kaaba',name:'الكعبة المشرّفة',x:0,z:34,q:[0,1]},
-  {kind:'zamzam',name:'بئر زمزم',x:-30,z:20,q:[2,3]},
+  {kind:'kaaba',name:'الكعبة المشرّفة',x:0,z:30,q:[0,1]},
+  {kind:'zamzam',name:'بئر زمزم',x:-13,z:24,q:[2,3]},
   {kind:'safa',name:'الصفا والمروة',x:-58,z:-30,q:[4,5]},
-  {kind:'maqam',name:'مقام إبراهيم',x:30,z:14,q:[6,7]},
+  {kind:'maqam',name:'مقام إبراهيم',x:9,z:24,q:[6,7]},
   {kind:'pass',name:'وادٍ غير ذي زرع',x:-20,z:-78,q:[8,9]},
   {kind:'rockface',name:'جبال مكة',x:56,z:-50,q:[10,11]}],
  qs:[
@@ -669,7 +669,7 @@ const TSTAGES=[
  {q:'ماذا حدث في شِعب أبي طالب؟',o:['حاصرت قريش النبي ﷺ وبني هاشم نحو ثلاث سنين','أقيم فيه سوق عكاظ','بُنيت فيه الكعبة','نزل فيه أول الوحي'],i:'قاطعت قريش بني هاشم وحاصرتهم في الشعب لأنهم لم يسلّموا النبي ﷺ، فصبروا حتى نُقضت الصحيفة.'},
  {q:'ما معنى «لا إله إلا الله»؟',o:['لا معبود بحقّ إلا الله','لا خالق إلا الأصنام','الله موجود فقط','كلمة تقال بلا معنى'],i:'«لا إله» تنفي العبادة عن كل ما سوى الله، و«إلا الله» تثبتها لله وحده — وهي كلمة التوحيد.'}]},
 
-{id:'T3',journey:'tawheed',name:'الهجرة وأول مسجد',year:'السنة الأولى للهجرة',lat:24.4393,lon:39.6173,sat:false,sand:[0.76, 0.64, 0.47],rock:0x4a3d34,rockRGB:[0.29, 0.24, 0.2],
+{id:'T3',journey:'tawheed',town:'madina',name:'الهجرة وأول مسجد',year:'السنة الأولى للهجرة',lat:24.4393,lon:39.6173,sat:false,sand:[0.76, 0.64, 0.47],rock:0x4a3d34,rockRGB:[0.29, 0.24, 0.2],
  intro:'وصل النبي ﷺ إلى المدينة فكان أول عمله بناء المساجد! زُر المعالم قبل غروب الشمس.',
  places:[
   {kind:'caravan',name:'طريق الهجرة',x:-10,z:-46,q:[0,1]},
@@ -1012,7 +1012,7 @@ function makeRock(r,seed){
   const rnd=mulberry(42);
   for(let i=0;i<(REAL.ok?0:70);i++){const a=rnd()*Math.PI*2,r=118+rnd()*60,x=Math.cos(a)*r,z=Math.sin(a)*r,s=4+rnd()*9;
     const k=makeRock(s,i+1);k.position.set(x,heightAt(x,z)-s*.3,z);k.scale.y=.7+rnd()*.6;scene.add(k)}
-  for(let i=0;i<26;i++){const a=rnd()*Math.PI*2,r=25+rnd()*80,x=Math.cos(a)*r,z=Math.sin(a)*r,s=.8+rnd()*1.6;
+  for(let i=0;i<(STG.town?0:26);i++){const a=rnd()*Math.PI*2,r=25+rnd()*80,x=Math.cos(a)*r,z=Math.sin(a)*r,s=.8+rnd()*1.6;
     if(PLACES.some(p=>Math.hypot(p.x-x,p.z-z)<16))continue;
     const k=makeRock(s,100+i);k.position.set(x,heightAt(x,z),z);scene.add(k);colliders.push({x,z,r:s*.9})}
 }
@@ -1082,7 +1082,7 @@ function palm(x,z,rnd){
   g.position.set(x,heightAt(x,z),z);scene.add(g);colliders.push({x,z,r:.6});
 }
 function M0(geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;return m}
-if(['badr','khaybar','tabuk','uhud','qaynuqa','nadir','qurayza'].includes(STG.id)||JOURNEY==='letters'||STG.id==='T3'){const rnd=mulberry(7);for(let i=0;i<16;i++){const a=rnd()*Math.PI*2,r=20+rnd()*14;palm(Math.cos(a)*r,Math.sin(a)*r,rnd)}}
+if(['badr','khaybar','tabuk','uhud','qaynuqa','nadir','qurayza'].includes(STG.id)||JOURNEY==='letters'){const rnd=mulberry(7);for(let i=0;i<16;i++){const a=rnd()*Math.PI*2,r=20+rnd()*14;palm(Math.cos(a)*r,Math.sin(a)*r,rnd)}}
 
 // ===== مواد واقعية مولّدة =====
 const stoneTex=canvasTex((x,n)=>{x.fillStyle='#a08566';x.fillRect(0,0,n,n);
@@ -1467,10 +1467,132 @@ if(STG.id==='badr'){[[-14,6],[12,-9],[5,15]].forEach(([x,z])=>well(x,z));basin(-
 else{ // علامة وسط الساحة حيث يظهر الشعاع
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const b=M(new THREE.DodecahedronGeometry(.45),stoneM,Math.cos(a)*3.2,heightAt(Math.cos(a)*3.2,Math.sin(a)*3.2)+.2,Math.sin(a)*3.2);scene.add(b)}}
 
+/* ===================== المدن: أزقّة المدينة القديمة وأروقة مكة ===================== */
+function instMesh(geo,mat,items,colors){
+  if(!items.length)return null;
+  const m=new THREE.InstancedMesh(geo,mat,items.length),o=new THREE.Object3D();o.rotation.order='YXZ';
+  items.forEach((t,i)=>{o.position.set(t[0],t[1],t[2]);o.scale.set(t[3],t[4],t[5]);o.rotation.set(t[7]||0,t[6]||0,0);o.updateMatrix();m.setMatrixAt(i,o.matrix);
+    if(colors)m.setColorAt(i,_tc.set(colors[i]))});
+  m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+const _tc=new THREE.Color();
+function rotL(x,z,ry,lx,lz){const c=Math.cos(ry),s=Math.sin(ry);return [x+c*lx+s*lz,z-s*lx+c*lz]}
+function townFree(x,z,pad,extra){
+  if(Math.hypot(x,z)>104-pad)return false;
+  if(Math.hypot(x,z)<13+pad)return false;                    // ساحة الشعاع في الوسط
+  if(Math.abs(x)<6.5+pad&&z<2)return false;                  // الطريق من نقطة البداية إلى الوسط
+  if(Math.hypot(x,z+85)<10+pad)return false;                 // نقطة البداية
+  if(PLACES.some(p=>Math.hypot(p.x-x,p.z-z)<15+pad))return false;
+  return !(extra&&extra(x,z,pad));
+}
+function townTex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(rep[0],rep[1]);return t}
+const frondTex2=townTex(128,128,(x,w,h)=>{x.fillStyle='#8a7444';x.fillRect(0,0,w,h);for(let i=0;i<70;i++){x.strokeStyle=['#6e5a33','#a48c58','#5c4a2a','#b49a62'][i%4];x.lineWidth=1+Math.random()*2.5;const X=Math.random()*w;x.beginPath();x.moveTo(X,0);x.lineTo(X+(Math.random()-.5)*14,h);x.stroke()}});
+const ladderM=new THREE.MeshStandardMaterial({color:0x6b4f33,roughness:1});
+
+// ===== المدينة النبوية القديمة: بيوت طين وسلالم جذوع وأسوار حجرية وعريش من الجريد ونخيل =====
+function buildMadinaTown(){
+  const rnd=mulberry(777),houses=[],hcol=[],beams=[],rails=[],rungs=[],doors=[],wins=[],pots=[],fences=[],stones=[],palmsAt=[];
+  const beamG=new THREE.CylinderGeometry(.09,.09,1,5);beamG.rotateX(Math.PI/2);
+  for(let gx=-104;gx<=104;gx+=12.5)for(let gz=-104;gz<=104;gz+=12.5){
+    const x=gx+(rnd()-.5)*3,z=gz+(rnd()-.5)*3,w=5+rnd()*3.2,d=4.6+rnd()*3,h=2.8+rnd()*1.5,ry=Math.atan2(-x,-z)+(rnd()<.5?0:Math.PI/2)+(rnd()-.5)*.1;
+    const r=rnd();
+    if(!townFree(x,z,Math.max(w,d)/2+.6)){continue}
+    if(r<.17){palmsAt.push([x,z]);if(rnd()<.6)palmsAt.push([x+3,z+2]);
+      for(let k=0;k<3;k++){const [fx,fz]=rotL(x,z,ry,(k-1)*3.1,-3.4);fences.push([fx,heightAt(fx,fz)+.9,fz,3,1.8,.14,ry])}
+      continue}
+    const y0=heightAt(x,z)-.25;
+    houses.push([x,y0+h/2,z,w,h,d,ry]);hcol.push(['#ffffff','#f3e9dc','#e9ddcc','#fff4e6'][Math.floor(rnd()*4)]);
+    for(let k=-w/2+.5;k<=w/2-.4;k+=.9){const [bx,bz]=rotL(x,z,ry,k,0);beams.push([bx,y0+h-.22,bz,1,1,d+.9,ry])}
+    const dox=(rnd()-.5)*(w-2.2),[dx,dz]=rotL(x,z,ry,dox,d/2+.03);doors.push([dx,y0+1.05,dz,1,1.9,.08,ry]);
+    for(const wx of [-w/2+1,w/2-1])if(Math.abs(wx-dox)>1.2&&rnd()<.6){const [wx2,wz2]=rotL(x,z,ry,wx,d/2+.03);wins.push([wx2,y0+h*.62,wz2,.55,.5,.08,ry])}
+    colliders.push(...[-1,0,1].map(k=>{const [cx,cz]=rotL(x,z,ry,k*w/3,0);return {x:cx,z:cz,r:Math.min(w,d)/2+.15}}));
+    if(rnd()<.45){ // سلّم من جذوع النخل مسنود على الجدار
+      const side=(rnd()<.5?-1:1),lx=side*(w/2-.9),L=h+.7,a=-.22,zc=d/2+.42,yc=y0+L/2*Math.cos(a)+.05;
+      for(const o of [-.32,.32]){const [rx,rz]=rotL(x,z,ry,lx+o,zc);rails.push([rx,yc,rz,.1,L,.1,ry,a])}
+      for(let s=-L/2+.35;s<L/2-.1;s+=.42){const [rx,rz]=rotL(x,z,ry,lx,zc+s*Math.sin(a));rungs.push([rx,yc+s*Math.cos(a),rz,.72,.06,.06,ry])}}
+    if(rnd()<.5)for(let k=0;k<1+rnd()*3;k++){const [px,pz]=rotL(x,z,ry,(rnd()-.5)*w,d/2+.6+rnd()*.5),s=.6+rnd()*.5;pots.push([px,heightAt(px,pz)+.3*s,pz,s,s,s,rnd()*6])}
+  }
+  // حجارة مصفوفة على جانبي الطريق مثل أزقّة المدينة القديمة
+  for(const sx of [-1,1])for(let zz=-96;zz<-14;zz+=1.15){const x=sx*(5.6+rnd()*.5),z=zz+rnd()*.4,s=.45+rnd()*.35;stones.push([x,heightAt(x,z)+.12,z,s,s*.7,s,rnd()*6])}
+  instMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({map:mudTex,roughness:1}),houses,hcol);
+  instMesh(beamG,trunkM,beams);instMesh(new THREE.BoxGeometry(1,1,1),darkM,doors);instMesh(new THREE.BoxGeometry(1,1,1),darkM,wins);
+  instMesh(new THREE.BoxGeometry(1,1,1),ladderM,rails);instMesh(new THREE.BoxGeometry(1,1,1),ladderM,rungs);
+  instMesh(new THREE.SphereGeometry(.5,10,8),new THREE.MeshStandardMaterial({color:0x9a5f36,roughness:.9}),pots);
+  instMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({map:frondTex2,roughness:1}),fences);
+  instMesh(new THREE.DodecahedronGeometry(.5),stoneM,stones);
+  const pr=mulberry(31);palmsAt.forEach(([x,z])=>palm(x,z,pr));
+}
+
+// ===== مكة: أروقة الحرم بأقواسها وقبابها ومآذنها، وبيوت حجازية برواشين =====
+function buildMakkahTown(){
+  const kp=PLACES.find(p=>p.kind==='kaaba')||{x:0,z:30},d0=Math.hypot(kp.x,kp.z)||1;
+  const K={x:kp.x+kp.x/d0*5,z:kp.z+kp.z/d0*5},X=30,Z=26,yK=heightAt(K.x,K.z);
+  const stoneW=new THREE.MeshStandardMaterial({color:0xe9e2d4,roughness:.7}),domeM=new THREE.MeshStandardMaterial({color:0xcfc6b5,roughness:.6});
+  const cols=[],arches=[],domes=[],roofs=[],walls=[];
+  const archG=new THREE.TorusGeometry(1.95,.28,6,14,Math.PI),domeG=new THREE.SphereGeometry(1.55,14,7,0,Math.PI*2,0,Math.PI/2);
+  const sides=[[0,1,X,0],[0,-1,X,0],[1,0,Z,Math.PI/2],[-1,0,Z,Math.PI/2]]; // [nx,nz,halfLen,ry]
+  const gate=4.6,sp=4.2;
+  sides.forEach(([nx,nz,hl,ry])=>{
+    for(const depth of [0,4.4]){
+      const off=(nx?X:Z)+depth;
+      let prev=null;
+      for(let t=-hl;t<=hl+.01;t+=sp){
+        const gap=Math.abs(t)<gate;const x=K.x+(nx?nx*off:t),z=K.z+(nz?nz*off:t);
+        if(gap){prev=null;continue}
+        cols.push([x,heightAt(x,z)+2.1,z,1,1,1]);colliders.push({x,z,r:.55});
+        if(prev){arches.push([(x+prev[0])/2,heightAt(x,z)+4.1,(z+prev[1])/2,1,1,1,ry])}
+        prev=[x,z];
+        if(depth===0&&!gap&&t+sp<=hl+.01&&Math.abs(t+sp/2)>=gate){const mx=K.x+(nx?nx*(off+2.2):t+sp/2),mz=K.z+(nz?nz*(off+2.2):t+sp/2);domes.push([mx,heightAt(mx,mz)+6.55,mz,1,1,1])}
+      }
+      if(depth===4.4){ // الجدار الخارجي
+        for(const sg of [-1,1]){const a=gate,b=hl+4.4,len=b-a,c=sg*(a+len/2),x=K.x+(nx?nx*(off+.9):c),z=K.z+(nz?nz*(off+.9):c);
+          walls.push([x,heightAt(x,z)+3.2,z,nx?1:len,6.4,nx?len:1]);
+          for(let t=a;t<b;t+=1.6){const wx=K.x+(nx?nx*(off+.9):sg*t),wz=K.z+(nz?nz*(off+.9):sg*t);colliders.push({x:wx,z:wz,r:.9})}}
+      }
+    }
+    for(const sg of [-1,1]){const a=gate,b=hl+4.4,len=b-a,c=sg*(a+len/2),off=(nx?X:Z)+2.2,x=K.x+(nx?nx*off:c),z=K.z+(nz?nz*off:c);
+      roofs.push([x,heightAt(x,z)+6.3,z,nx?5.6:len,.45,nx?len:5.6])}
+  });
+  instMesh(new THREE.CylinderGeometry(.32,.38,4.2,10),stoneW,cols);
+  instMesh(archG,stoneW,arches.map(a=>[a[0],a[1],a[2],1,1,1,a[6]]));
+  instMesh(domeG,domeM,domes);instMesh(new THREE.BoxGeometry(1,1,1),stoneW,roofs);
+  instMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xd9d0bf,roughness:.8}),walls);
+  // أرضية الصحن
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(X*2,Z*2),new THREE.MeshStandardMaterial({color:0xd8cdb6,roughness:.95}));fl.rotation.x=-Math.PI/2;fl.position.set(K.x,yK+.04,K.z);fl.receiveShadow=true;scene.add(fl);
+  // المآذن
+  [[X+7,Z+7],[-X-7,Z+7],[X+7,-Z-7],[-X-7,-Z-7],[-X-7,0],[X+7,0]].forEach(([ox,oz])=>{const x=K.x+ox,z=K.z+oz,y=heightAt(x,z);
+    const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+    g.add(M(new THREE.BoxGeometry(2.6,4,2.6),stoneW,0,2,0));g.add(M(new THREE.CylinderGeometry(.85,1,18,12),stoneW,0,13,0));
+    for(const hh of [13,19]){g.add(M(new THREE.CylinderGeometry(1.5,1.2,.5,14),domeM,0,hh,0))}
+    g.add(M(new THREE.CylinderGeometry(.6,.85,4,12),stoneW,0,24,0));g.add(M(new THREE.ConeGeometry(.75,3.4,12),domeM,0,27.7,0));
+    g.traverse(o=>{if(o.isMesh)o.castShadow=true});colliders.push({x,z,r:1.9})});
+  // البيوت الحجازية حول الحرم
+  const rnd=mulberry(555),hs=[],hc=[],rosh=[],roshTop=[],doors=[],wins=[];
+  const inHaram=(x,z,pad)=>Math.abs(x-K.x)<X+15+pad&&Math.abs(z-K.z)<Z+15+pad;
+  for(let gx=-104;gx<=104;gx+=13)for(let gz=-104;gz<=104;gz+=13){
+    const x=gx+(rnd()-.5)*2.5,z=gz+(rnd()-.5)*2.5,w=6+rnd()*3,d=6+rnd()*3,h=7+rnd()*7,ry=Math.atan2(K.x-x,K.z-z)+(rnd()-.5)*.15;
+    if(!townFree(x,z,Math.max(w,d)/2+.5,inHaram))continue;
+    const y0=heightAt(x,z)-.3;hs.push([x,y0+h/2,z,w,h,d,ry]);hc.push(['#e8e2d6','#ddd3c2','#efe9dd','#d6ccb8','#cfc3ad'][Math.floor(rnd()*5)]);
+    colliders.push(...[-1,1].map(k=>{const [cx,cz]=rotL(x,z,ry,k*w/4,0);return {x:cx,z:cz,r:Math.min(w,d)/2+.1}}));
+    const floors=Math.floor(h/3.2);
+    for(let f=1;f<floors;f++){ // رواشين خشبية بارزة على الواجهة
+      for(const rx of (w>7.5?[-w/4,w/4]:[0])){if(rnd()<.25)continue;const [px,pz]=rotL(x,z,ry,rx,d/2+.35);rosh.push([px,y0+f*3.2+.6,pz,1.7,2.2,.7,ry]);roshTop.push([px,y0+f*3.2+1.85,pz,1.95,.25,.9,ry])}}
+    for(let f=0;f<floors;f++)for(const side of [-1,1]){const [wx,wz]=rotL(x,z,ry,side*(w/2+.03),(rnd()-.5)*d*.5);if(rnd()<.5)wins.push([wx,y0+f*3.2+1.8,wz,.08,1,.7,ry])}
+    const [dx,dz]=rotL(x,z,ry,(rnd()-.5)*(w-3),d/2+.04);doors.push([dx,y0+1.2,dz,1.2,2.3,.1,ry]);
+  }
+  const plaster=townTex(128,128,(x,w,h)=>{x.fillStyle='#f4f0e8';x.fillRect(0,0,w,h);for(let i=0;i<500;i++){x.fillStyle=`rgba(${120+Math.random()*60|0},${100+Math.random()*50|0},80,${Math.random()*.08})`;x.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*6,2+Math.random()*6)}});
+  const roshTex=townTex(64,96,(x,w,h)=>{x.fillStyle='#5a3a22';x.fillRect(0,0,w,h);x.strokeStyle='#2e1c10';x.lineWidth=2;for(let i=4;i<w;i+=6){x.beginPath();x.moveTo(i,6);x.lineTo(i,h-6);x.stroke()}for(let j=6;j<h;j+=6){x.beginPath();x.moveTo(4,j);x.lineTo(w-4,j);x.stroke()}x.strokeStyle='#7a5434';x.lineWidth=4;x.strokeRect(2,2,w-4,h-4)});
+  instMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({map:plaster,roughness:.95}),hs,hc);
+  instMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({map:roshTex,roughness:.9}),rosh);
+  instMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x4a2f1c,roughness:.9}),roshTop);
+  instMesh(new THREE.BoxGeometry(1,1,1),darkM,doors);instMesh(new THREE.BoxGeometry(1,1,1),darkM,wins);
+}
+
 // المحطات: علامة مضيئة ونجمة أمام كل مكان
 const stations=[];
 function buildPlaces(){PLACES.forEach(p=>BUILD[p.kind](p))}
 buildPlaces();
+if(STG.town==='madina')buildMadinaTown();
+if(STG.town==='makka')buildMakkahTown();
 function buildStations(){
   const rnd=mulberry(S.seed);
   PLACES.forEach((p,i)=>{
